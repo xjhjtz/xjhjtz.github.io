@@ -741,11 +741,12 @@ body[data-color-scheme='dark'] #main-content .content > pre {
   justify-content: center;
   /* ★ 不能用 gap：label 是用 max-width:0 折叠的（保留过渡链路），
      它仍然是 flex item，gap 会照常占位 → 空态下图标右侧多出 5px，
-     按钮变成长方形且图标偏左不居中（实测 39×30、左10/右15）。
-     改用 label 的 margin-left 过渡，折叠时归零，空态即正方形 34×30。 */
+     按钮变成长方形且图标偏左不居中。改用 label 的 margin-left 过渡，折叠时归零。 */
   gap: 0;
   height: 30px;
-  padding: 0 10px;
+  /* 空态要真正的正方形：图标 14 + 左右各 7 + 边框 2 = 30×30。
+     （原来写 0 10px → 36×30，是横向长方形，跟注释里「空态即正方形」自相矛盾。） */
+  padding: 0 7px;
   border: 1px solid color-mix(in oklab, var(--color-text-primary) 14%, transparent);
   border-radius: 8px;
   background-color: var(--color-background-secondary);
@@ -809,7 +810,7 @@ body[data-color-scheme='dark'] #main-content .content > pre {
   opacity: 0;
   transform: scale(0.4) rotate(-14deg);
 }
-#main-content .content .code-copy.is-copied .bi-clipboard {
+#main-content .content .code-copy.is-copied .bi-copy {
   opacity: 0;
   transform: scale(0.55) translateY(3px);
 }
@@ -869,12 +870,17 @@ body[data-color-scheme='dark'] #main-content .content > pre {
 }
 /* 窄屏藏文案只留图标，避免盖住代码。
    用 max-width:0 而不是 display:none —— 保留过渡链路，
-   否则宽屏↔窄屏切换、以及「Copied」那一下会被硬切掉。 */
+   否则宽屏↔窄屏切换、以及「Copied」那一下会被硬切掉。
+   ★ margin-left 必须一起归零：max-width 只是把 label 压扁到 0 宽，
+     5px 的 margin-left 仍占位 → 按下复制那一刻按钮会先横向拉长 5px 再缩回。 */
 @media (max-width: 640px) {
-  #main-content .content figure.highlight td.code { padding-left: 64px; padding-right: 64px; }
+  #main-content .content figure.highlight td.code { padding-left: 16px; padding-right: 48px; }
   #main-content .content .code-copy .code-copy__label,
   #main-content .content .code-copy.is-copied .code-copy__label,
-  #main-content .content .code-copy.is-failed .code-copy__label { max-width: 0; }
+  #main-content .content .code-copy.is-failed .code-copy__label {
+    max-width: 0;
+    margin-left: 0;
+  }
 }
 /* 打印时按钮无意义 */
 @media print {
@@ -894,13 +900,13 @@ body[data-color-scheme='dark'] #main-content .content > pre {
   #main-content .content .code-copy.is-copied { transform: none; }
   #main-content .content .code-copy:active { transform: none; }
   #main-content .content .code-copy.is-copied { animation: none; }
-  #main-content .content .code-copy .bi-clipboard,
+  #main-content .content .code-copy .bi-copy,
   #main-content .content .code-copy .bi-check2 {
     transition: opacity 0.15s ease;
     transform: none;
   }
   #main-content .content .code-copy .bi-check2 { opacity: 0; }
-  #main-content .content .code-copy.is-copied .bi-clipboard { opacity: 0; transform: none; }
+  #main-content .content .code-copy.is-copied .bi-copy { opacity: 0; transform: none; }
   #main-content .content .code-copy.is-copied .bi-check2 { opacity: 1; transform: none; }
   #main-content .content .code-copy .code-copy__label { transform: none; }
   #main-content .content .code-copy.is-copied .code-copy__label,
@@ -1516,7 +1522,7 @@ body[data-color-scheme='dark'] #main-content .content > pre {
       btn._t = setTimeout(function () {
         btn.classList.remove('is-copied', 'is-failed');
         btn.querySelector('.code-copy__label').textContent = '';
-        // 图标对调完全由 CSS 状态类驱动（.is-copied .bi-clipboard / .bi-check2），
+        // 图标对调完全由 CSS 状态类驱动（.is-copied .bi-copy / .bi-check2），
         // 这里不用再换 class，否则会跟 CSS 的过渡打架。
       }, RESET_MS);
     }
@@ -1533,7 +1539,7 @@ body[data-color-scheme='dark'] #main-content .content > pre {
     wrap.className = 'code-copy__icon';
     wrap.setAttribute('aria-hidden', 'true');
     var clip = document.createElement('i');
-    clip.className = 'bi bi-clipboard';
+    clip.className = 'bi bi-copy';
     var tick = document.createElement('i');
     tick.className = 'bi bi-check2';
     wrap.appendChild(clip);
