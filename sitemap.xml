@@ -281,7 +281,7 @@
   </url>
   
   <url>
-    <loc>https://xjhjtz.github.io/2026/03/21/milktea/</loc>
+    <loc>https://xjhjtz.github.io/2026/02/12/my-first-blog/</loc>
     
     <lastmod>2026-07-19</lastmod>
     
@@ -290,7 +290,7 @@
   </url>
   
   <url>
-    <loc>https://xjhjtz.github.io/2026/02/12/my-first-blog/</loc>
+    <loc>https://xjhjtz.github.io/2026/03/21/milktea/</loc>
     
     <lastmod>2026-07-19</lastmod>
     
@@ -308,14 +308,21 @@
 
   
   <url>
-    <loc>https://xjhjtz.github.io/tags/AI/</loc>
+    <loc>https://xjhjtz.github.io/tags/Blogging/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://xjhjtz.github.io/tags/Omni/</loc>
+    <loc>https://xjhjtz.github.io/tags/School/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://xjhjtz.github.io/tags/wtf/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -330,6 +337,20 @@
   
   <url>
     <loc>https://xjhjtz.github.io/tags/computer-history/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://xjhjtz.github.io/tags/AI/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://xjhjtz.github.io/tags/Omni/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -357,84 +378,7 @@
   </url>
   
   <url>
-    <loc>https://xjhjtz.github.io/tags/Blogging/</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://xjhjtz.github.io/tags/School/</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://xjhjtz.github.io/tags/wtf/</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
     <loc>https://xjhjtz.github.io/tags/Github/</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://xjhjtz.github.io/tags/%E7%BD%91%E7%AB%99%E8%AE%B0/</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://xjhjtz.github.io/tags/Milktea/</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://xjhjtz.github.io/tags/Travel/</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://xjhjtz.github.io/tags/Life/</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://xjhjtz.github.io/tags/website/</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://xjhjtz.github.io/tags/html/</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://xjhjtz.github.io/tags/css/</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://xjhjtz.github.io/tags/js/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -455,7 +399,21 @@
   </url>
   
   <url>
-    <loc>https://xjhjtz.github.io/tags/Ollama/</loc>
+    <loc>https://xjhjtz.github.io/tags/school/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://xjhjtz.github.io/tags/life/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://xjhjtz.github.io/tags/Milktea/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -476,14 +434,56 @@
   </url>
   
   <url>
-    <loc>https://xjhjtz.github.io/tags/school/</loc>
+    <loc>https://xjhjtz.github.io/tags/css/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://xjhjtz.github.io/tags/life/</loc>
+    <loc>https://xjhjtz.github.io/tags/website/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://xjhjtz.github.io/tags/html/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://xjhjtz.github.io/tags/js/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://xjhjtz.github.io/tags/Ollama/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://xjhjtz.github.io/tags/Travel/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://xjhjtz.github.io/tags/Life/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://xjhjtz.github.io/tags/%E7%BD%91%E7%AB%99%E8%AE%B0/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -492,7 +492,7 @@
 
   
   <url>
-    <loc>https://xjhjtz.github.io/categories/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E7%A0%94%E7%A9%B6/</loc>
+    <loc>https://xjhjtz.github.io/categories/%E9%97%B2%E8%81%8A-%E6%9D%82%E8%B0%88/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -506,21 +506,7 @@
   </url>
   
   <url>
-    <loc>https://xjhjtz.github.io/categories/%E9%97%B2%E8%81%8A-%E6%9D%82%E8%B0%88/</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://xjhjtz.github.io/categories/%E3%80%8C%E6%B5%81%E5%93%8D%E3%80%8D%E7%89%B9%E5%88%AB%E7%AD%96%E5%88%92/</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://xjhjtz.github.io/categories/%E6%8A%80%E6%9C%AF-%E6%95%99%E7%A8%8B%E5%90%91/</loc>
+    <loc>https://xjhjtz.github.io/categories/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E7%A0%94%E7%A9%B6/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -534,6 +520,13 @@
   </url>
   
   <url>
+    <loc>https://xjhjtz.github.io/categories/%E6%9D%82%E8%B0%88/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
     <loc>https://xjhjtz.github.io/categories/%E7%BE%8E%E5%8C%96%E6%95%99%E7%A8%8B/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
@@ -541,7 +534,14 @@
   </url>
   
   <url>
-    <loc>https://xjhjtz.github.io/categories/%E6%9D%82%E8%B0%88/</loc>
+    <loc>https://xjhjtz.github.io/categories/%E6%8A%80%E6%9C%AF-%E6%95%99%E7%A8%8B%E5%90%91/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://xjhjtz.github.io/categories/%E3%80%8C%E6%B5%81%E5%93%8D%E3%80%8D%E7%89%B9%E5%88%AB%E7%AD%96%E5%88%92/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>

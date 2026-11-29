@@ -674,11 +674,59 @@ body {
   overflow-x: auto;
   overflow-y: hidden;
 }
-/* 左右各留 104px：左边是主题原有的正文对齐值，右边给按钮让位 ——
-   这样横向滚到底时，代码末字符停在按钮左侧，不会钻到按钮下面。 */
+/* 左右内边距：左边 16px（行号后面留一点点呼吸）、右边 64px 给复制按钮让位 ——
+   这样横向滚到底时，代码末字符停在按钮左侧，不会钻到按钮下面。
+   （原值 104px 是早期误判：以为"正文对齐值"是 104px，实际正文只有 16px 内边距，
+    于是行号后面凭空多出一大块空白，还把内容顶出容器、平白触发横向滚动条。） */
 #main-content .content figure.highlight td.code {
-  padding-left: 104px;
-  padding-right: 104px;
+  padding-left: 16px;
+  padding-right: 64px;
+}
+
+/* ===== 代码块横向滚动条：细、圆角、跟随主题配色 =====
+   Edge / Chrome 默认按系统主题画滚动条，Windows 深色模式 + 浅色页面时
+   就是一条突兀的「黑轨道 + 灰滑块」。两条硬规则：
+   1) 只用 ::-webkit-scrollbar 伪元素，不要同时写 scrollbar-width/scrollbar-color ——
+      标准属性一旦生效，Chromium 会无视伪元素、改用带小箭头按钮的系统细滚动条；
+   2) 必须显式声明 color-scheme，让滚动条配色跟随「页面主题」而不是「系统主题」。 */
+#main-content .content figure.highlight,
+#main-content .content > pre {
+  color-scheme: light;
+}
+body[data-color-scheme='dark'] #main-content .content figure.highlight,
+body[data-color-scheme='dark'] #main-content .content > pre {
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  body[data-color-scheme='auto'] #main-content .content figure.highlight,
+  body[data-color-scheme='auto'] #main-content .content > pre {
+    color-scheme: dark;
+  }
+}
+#main-content .content figure.highlight::-webkit-scrollbar,
+#main-content .content > pre::-webkit-scrollbar {
+  height: 8px;
+}
+#main-content .content figure.highlight::-webkit-scrollbar-button,
+#main-content .content > pre::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+#main-content .content figure.highlight::-webkit-scrollbar-track,
+#main-content .content > pre::-webkit-scrollbar-track {
+  /* 用代码块自身的背景色，不用 transparent ——
+     transparent 会露出浏览器按系统主题画的深色底，亮色页面里就成了一条黑杠。 */
+  background: var(--color-background-secondary);
+}
+#main-content .content figure.highlight::-webkit-scrollbar-thumb,
+#main-content .content > pre::-webkit-scrollbar-thumb {
+  background: color-mix(in oklab, var(--color-text-primary) 18%, transparent);
+  border-radius: 999px;
+}
+#main-content .content figure.highlight::-webkit-scrollbar-thumb:hover,
+#main-content .content > pre::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in oklab, var(--color-text-primary) 32%, transparent);
 }
 
 #main-content .content .code-copy {
@@ -1254,11 +1302,11 @@ body {
     <p class="tags">
       <i class="bi bi-tags icon"></i>
       
+      <a href="/tags/css/" class="tag">#css</a>
+      
       <a href="/tags/website/" class="tag">#website</a>
       
       <a href="/tags/html/" class="tag">#html</a>
-      
-      <a href="/tags/css/" class="tag">#css</a>
       
       <a href="/tags/js/" class="tag">#js</a>
       
