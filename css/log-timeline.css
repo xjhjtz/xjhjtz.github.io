@@ -1,0 +1,106 @@
+/* ===== Logs 时间线 ===== 纯 CSS：无 JS、无框架、无第三方库。
+   数据仍写在 md 里：`### 日期` + `**标签** 正文`，排版全自动，不用手写 HTML。 */
+
+#main-content .post > .content {
+  --log-rail: 2px;    /* 轨道宽度 */
+  --log-pad: 30px;    /* 轨道到文字的间距 */
+  --log-gap: 46px;    /* 条目之间的间距 */
+  --log-rail-color: color-mix(in srgb, var(--color-text-primary) 28%, transparent);
+  padding-left: 16px;   /* 窄屏时给轨道留呼吸位，别贴住视口边缘 */
+  padding-right: 16px;
+}
+
+/* 右侧/上方的日期目录与本页内容完全重复（一行一个日期），隐藏 */
+#main-content .post > aside { display: none; }
+
+/* 引言 = 这根轴线的起点：与下面所有条目共用同一条左边框、同一个 x */
+#main-content .post > .content > blockquote {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 0 0 var(--log-pad);
+  border-left: var(--log-rail) solid var(--log-rail-color);
+  color: var(--color-text-secondary);
+  font-size: 17px;
+  line-height: 1.6;
+}
+#main-content .post > .content > blockquote p { margin: 0; }
+
+/* 原来的横线全部撤掉：分隔交给竖向轨道 */
+#main-content .post > .content > hr { display: none; }
+
+/* 轨道：日期行与正文共用同一条左边框，margin 归零后各段首尾相接 = 一条连续竖线 */
+#main-content .post > .content > h3,
+#main-content .post > .content > h3 + p {
+  max-width: 800px;
+  margin: 0 auto;
+  padding-right: 0;
+  padding-left: var(--log-pad);
+  border-left: var(--log-rail) solid var(--log-rail-color);
+}
+
+/* 日期行 */
+#main-content .post > .content > h3 {
+  position: relative;
+  padding-top: var(--log-gap);
+  padding-bottom: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-secondary);
+}
+#main-content .post > .content > h3 > .headerlink { display: none; }
+
+/* 轨道上的圆点：圆心压在边框中线上 */
+#main-content .post > .content > h3::before {
+  content: '';
+  position: absolute;
+  top: calc(var(--log-gap) + 5.5px);
+  left: -6px;
+  width: 10px;
+  height: 10px;
+  box-sizing: border-box;
+  border: 2px solid color-mix(in srgb, var(--color-text-primary) 45%, transparent);
+  border-radius: 50%;
+  background: var(--color-background-primary);
+}
+
+/* 最新一条：强调色日期 + 实心圆点 */
+#main-content .post > .content > h3:first-of-type { color: var(--color-text-accent); }
+#main-content .post > .content > h3:first-of-type::before {
+  border-color: var(--color-background-accent);
+  background: var(--color-background-accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-background-accent) 14%, transparent);
+}
+
+/* 正文 */
+#main-content .post > .content > h3 + p {
+  padding-top: 0;
+  padding-bottom: 4px;
+}
+
+/* `**标签**` 渲染成胶囊 */
+#main-content .post > .content > h3 + p > strong:first-child {
+  display: inline-block;
+  margin-right: 10px;
+  padding: 1px 9px 2px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.6;
+  letter-spacing: 0.01em;
+  vertical-align: 1px;
+  border-radius: 7px;
+  color: var(--color-text-accent);
+  background: color-mix(in oklab, var(--color-background-accent) 12%, transparent);
+}
+
+@media (max-width: 600px) {
+  #main-content .post > .content { --log-pad: 22px; --log-gap: 38px; }
+  #main-content .post > .content > h3 { font-size: 14px; }
+  #main-content .post > .content > h3 + p > strong:first-child {
+    margin-right: 7px;
+    padding: 0 8px 1px;
+    font-size: 12px;
+  }
+}
