@@ -492,50 +492,68 @@ body {
   padding-right: 64px;
 }
 
-/* ===== 代码块横向滚动条：细、圆角、跟随主题配色 =====
-   Edge / Chrome 默认按系统主题画滚动条，Windows 深色模式 + 浅色页面时
-   就是一条突兀的「黑轨道 + 灰滑块」。两条硬规则：
+/* ===== 正文横向滚动条统一皮肤：细胶囊 + 内缩 + 悬停变粗 =====
+   正文里所有会横向滚动的容器共用这一套（2026-12 全站扫过，只有下面四类）：
+   - table    → markdown 宽表格，以及代码块里真正滚动的那张 <table>
+   - pre      → 没有行号的代码块
+   - p        → KaTeX 数学展示块（主题给 p:has(mjx-container[display]) 设了 overflow-x:auto）
+   - .carousel→ 主题自带的轮播组件
+   ⚠️ 代码块滚动的不是 figure.highlight 本身：主题 post.scss 给
+   `#content table { max-width: 800px; overflow-x: auto }`，行号列靠
+   `.gutter { position: sticky; left: 0 }` 吸在左边，于是 figure 的
+   scrollWidth 永远 == clientWidth —— 挂在 figure 上的::-webkit-scrollbar 一条都不生效
+   （2026-12 实测：table 的 ::-webkit-scrollbar 是 auto / 透明，页面里一直是浏览器
+   默认的 15px 粗灰条 + 两端小箭头）。所以只管 table 这一层。
+   两条硬规则：
    1) 只用 ::-webkit-scrollbar 伪元素，不要同时写 scrollbar-width/scrollbar-color ——
       标准属性一旦生效，Chromium 会无视伪元素、改用带小箭头按钮的系统细滚动条；
-   2) 必须显式声明 color-scheme，让滚动条配色跟随「页面主题」而不是「系统主题」。 */
-#main-content .content figure.highlight,
-#main-content .content > pre {
+   2) 必须显式声明 color-scheme，让滚动条配色跟随「页面主题」而不是「系统主题」。
+      写在 .content 上靠继承覆盖上面四类容器（color-scheme 可继承）。 */
+#main-content .content {
   color-scheme: light;
 }
-body[data-color-scheme='dark'] #main-content .content figure.highlight,
-body[data-color-scheme='dark'] #main-content .content > pre {
+body[data-color-scheme='dark'] #main-content .content {
   color-scheme: dark;
 }
 @media (prefers-color-scheme: dark) {
-  body[data-color-scheme='auto'] #main-content .content figure.highlight,
-  body[data-color-scheme='auto'] #main-content .content > pre {
+  body[data-color-scheme='auto'] #main-content .content {
     color-scheme: dark;
   }
 }
-#main-content .content figure.highlight::-webkit-scrollbar,
-#main-content .content > pre::-webkit-scrollbar {
-  height: 8px;
+#main-content .content :is(table, pre, p, .carousel)::-webkit-scrollbar {
+  height: 10px;
+  background: transparent;
 }
-#main-content .content figure.highlight::-webkit-scrollbar-button,
-#main-content .content > pre::-webkit-scrollbar-button {
+#main-content .content :is(table, pre, p, .carousel)::-webkit-scrollbar-button {
   display: none;
   width: 0;
   height: 0;
 }
-#main-content .content figure.highlight::-webkit-scrollbar-track,
-#main-content .content > pre::-webkit-scrollbar-track {
-  /* 用代码块自身的背景色，不用 transparent ——
-     transparent 会露出浏览器按系统主题画的深色底，亮色页面里就成了一条黑杠。 */
-  background: var(--color-background-secondary);
-}
-#main-content .content figure.highlight::-webkit-scrollbar-thumb,
-#main-content .content > pre::-webkit-scrollbar-thumb {
-  background: color-mix(in oklab, var(--color-text-primary) 18%, transparent);
+#main-content .content :is(table, pre, p, .carousel)::-webkit-scrollbar-track {
+  /* 轨道留空（透明）：滑块像浮在底色上的一条细胶囊。
+     伪元素接管之后轨道画的就是我们自己给的颜色，不像 overlay 滚动条那样
+     按系统主题自己铺深色底，所以这里敢用 transparent。 */
+  background: transparent;
   border-radius: 999px;
 }
-#main-content .content figure.highlight::-webkit-scrollbar-thumb:hover,
-#main-content .content > pre::-webkit-scrollbar-thumb:hover {
-  background: color-mix(in oklab, var(--color-text-primary) 32%, transparent);
+#main-content .content :is(table, pre, p, .carousel)::-webkit-scrollbar-thumb {
+  /* 2px 透明边框 + padding-box 裁切 = 视觉上 6px 的细胶囊，上下各留 2px；
+     border-radius 写 999px，裁切后仍是正圆头。 */
+  border: 2px solid transparent;
+  background-color: color-mix(in oklab, var(--color-text-primary) 26%, transparent);
+  background-clip: padding-box;
+  border-radius: 999px;
+}
+#main-content .content :is(table, pre, p, .carousel)::-webkit-scrollbar-thumb:hover {
+  /* 悬停/拖拽时把透明边框收到 1px（视觉 8px）+ 加深：像滑块「浮起来」 */
+  border-width: 1px;
+  background-color: color-mix(in oklab, var(--color-text-primary) 40%, transparent);
+  background-clip: padding-box;
+}
+#main-content .content :is(table, pre, p, .carousel)::-webkit-scrollbar-thumb:active {
+  border-width: 1px;
+  background-color: color-mix(in oklab, var(--color-text-primary) 58%, transparent);
+  background-clip: padding-box;
 }
 
 #main-content .content .code-copy {
