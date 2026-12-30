@@ -1,0 +1,2497 @@
+/*!
+ * 自动生成，请勿手改 —— 由 scripts/css-bundle.js 在 hexo generate 时拼出来。
+ * 由：css/var.css + css/main.css + css/typography.css + css/code-highlighting.css + css/components/card.css + css/components/button.css + css/components/badge.css + css/components/utilities.css + css/components/carousel.css + css/nav.css + css/paginator.css + css/footer.css + css/post-list.css + css/toc.css + css/post.css + css/scroll-reveal.css + css/view-transition.css + css/inject-head.css
+ */
+/* ===== css/var.css ===== */
+:root {
+  --filter-blur: blur(32px);
+  --radius-tiny: 4px;
+  --radius-small: 8px;
+  --radius-medium: 12px;
+  --radius-large: 16px;
+  --radius-full: 999px;
+  --font-sans-serif: Inter, sans-serif, system-ui;
+  --font-sans-serif-feature-settings: 'liga' 1, 'calt' 1; /* fix for Chrome */
+}
+@supports (font-variation-settings: normal) {
+  :root {
+    --font-sans-serif: InterVariable, sans-serif, system-ui;
+  }
+}
+
+body[data-color-scheme=auto],
+body[data-color-scheme=light] {
+  --color-background-underlying: #ffffff;
+  --color-background-primary: #fbfbfd;
+  --color-background-primary-hover: #ffffff;
+  --color-background-primary-active: #fdfdfd;
+  --color-background-primary-translucent: #fbfbfd33;
+  --color-background-secondary: #ffffff;
+  --color-background-secondary-hover: #f7f7f7;
+  --color-background-secondary-translucent: #ffffffcc;
+  --color-background-accent: #0071e3;
+  --color-background-accent-hover: #0077ed;
+  --color-background-accent-active: #006edb;
+  --color-background-accent-contrast: #ffffff;
+  --color-background-accent-lite: #e4efff;
+  --color-background-warning: #fcf0d5;
+  --color-background-success: #d7ecdb;
+  --color-text-primary: #333333;
+  --color-text-primary-hover: #000000;
+  --color-text-primary-active: #666666;
+  --color-text-secondary: #666666;
+  --color-text-secondary-hover: #333333;
+  --color-text-tertiary: #808080;
+  --color-text-accent: #0066cc;
+  --color-text-warning: #f9ba00;
+  --color-text-success: #33b04e;
+  --color-border-primary: #88888822;
+  --color-border-secondary: #e6e6e6;
+}
+
+@media (prefers-color-scheme: dark) {
+  body[data-color-scheme=auto] {
+    --color-background-underlying: #000000;
+    --color-background-primary: #101010;
+    --color-background-primary-hover: #181818;
+    --color-background-primary-active: #141414;
+    --color-background-primary-translucent: #10101033;
+    --color-background-secondary: #181818;
+    --color-background-secondary-hover: #202020;
+    --color-background-secondary-translucent: #00000080;
+    --color-background-accent: #0071e3;
+    --color-background-accent-hover: #0077ed;
+    --color-background-accent-active: #006edb;
+    --color-background-accent-contrast: #ffffff;
+    --color-background-accent-lite: #233140;
+    --color-background-warning: #403415;
+    --color-background-success: #1a311d;
+    --color-text-primary: #dddddd;
+    --color-text-primary-hover: #ffffff;
+    --color-text-primary-active: #999999;
+    --color-text-secondary: #999999;
+    --color-text-secondary-hover: #cccccc;
+    --color-text-tertiary: #808080;
+    --color-text-accent: #69b9ff;
+    --color-text-warning: #fec00b;
+    --color-text-success: #33b04e;
+    --color-border-primary: #88888844;
+    --color-border-secondary: #1a1a1a;
+  }
+}
+body[data-color-scheme=dark] {
+  --color-background-underlying: #000000;
+  --color-background-primary: #101010;
+  --color-background-primary-hover: #181818;
+  --color-background-primary-active: #141414;
+  --color-background-primary-translucent: #10101033;
+  --color-background-secondary: #181818;
+  --color-background-secondary-hover: #202020;
+  --color-background-secondary-translucent: #00000080;
+  --color-background-accent: #0071e3;
+  --color-background-accent-hover: #0077ed;
+  --color-background-accent-active: #006edb;
+  --color-background-accent-contrast: #ffffff;
+  --color-background-accent-lite: #233140;
+  --color-background-warning: #403415;
+  --color-background-success: #1a311d;
+  --color-text-primary: #dddddd;
+  --color-text-primary-hover: #ffffff;
+  --color-text-primary-active: #999999;
+  --color-text-secondary: #999999;
+  --color-text-secondary-hover: #cccccc;
+  --color-text-tertiary: #808080;
+  --color-text-accent: #69b9ff;
+  --color-text-warning: #fec00b;
+  --color-text-success: #33b04e;
+  --color-border-primary: #88888844;
+  --color-border-secondary: #1a1a1a;
+}
+/* ===== css/main.css ===== */
+:root {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  margin-top: 56px;
+  color: var(--color-text-primary);
+  background-color: var(--color-background-primary);
+  font-family: var(--font-sans-serif);
+  font-feature-settings: var(--font-sans-serif-feature-settings);
+  container-name: document-body;
+}
+
+a {
+  color: var(--color-text-accent);
+  text-decoration: none;
+}
+a:hover, a:focus-visible {
+  outline: none;
+  text-decoration: underline;
+}
+
+#skip-to-content {
+  left: 50%;
+  position: fixed;
+  top: 0;
+  z-index: 1100;
+  background-color: var(--color-background-secondary-translucent);
+  border: 1px solid var(--color-border-primary);
+  backdrop-filter: var(--filter-blur);
+  padding: 10px 20px;
+  border-radius: var(--radius-full);
+  transform: translateX(-50%) translateY(-100%) scale(0.9);
+  opacity: 0;
+  transition-property: transform, box-shadow, opacity;
+  transition-duration: 0.2s;
+  transition-timing-function: ease-out;
+}
+#skip-to-content:focus {
+  text-decoration: underline;
+  box-shadow: 0px 8px 24px rgba(0, 0, 0, 0.1333333333);
+  transform: translateX(-50%) translateY(calc(-50% + 48px));
+  outline: none;
+  opacity: 1;
+}
+
+.container {
+  max-width: 980px;
+  margin: auto;
+  padding: 0 16px;
+}
+
+.section-title {
+  font-size: 32px;
+  line-height: 1.125;
+  font-weight: 700;
+  margin-bottom: 24px;
+  color: var(--color-text-primary);
+}
+/* ===== css/typography.css ===== */
+.divider,
+hr {
+  border: none;
+  border-top: 1px solid var(--color-border-secondary);
+  margin: 32px auto;
+}
+
+.divider {
+  margin: 64px auto;
+}
+
+img {
+  width: 100%;
+}
+
+::marker {
+  color: var(--color-text-secondary);
+}
+
+blockquote {
+  border-left: 4px solid var(--color-border-primary);
+}
+
+pre,
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+pre {
+  font-size: 14px;
+}
+
+code {
+  font-size: 0.9em;
+  background-color: var(--color-background-secondary);
+  padding: 2px 4px;
+  border-radius: var(--radius-tiny);
+}
+@container document-body style(--config-corner-squircle: true) {
+  @supports (corner-shape: squircle) {
+    code {
+      corner-shape: squircle;
+      --radius-tiny: 10px;
+      --radius-small: 20px;
+      --radius-medium: 30px;
+      --radius-large: 40px;
+      --radius-full: 999px;
+    }
+    code * {
+      --radius-tiny: 4px;
+      --radius-small: 8px;
+      --radius-medium: 12px;
+      --radius-large: 16px;
+      --radius-full: 999px;
+    }
+  }
+}
+/* ===== css/code-highlighting.css ===== */
+/* This Code Highlighting Theme is based on GitHub Theme */
+.gutter {
+  color: var(--color-text-tertiary);
+  background-color: var(--color-background-secondary);
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none;
+}
+
+body[data-color-scheme=auto] .highlight .name,
+body[data-color-scheme=light] .highlight .name {
+  color: #22863a;
+}
+body[data-color-scheme=auto] .highlight .attr,
+body[data-color-scheme=auto] .highlight .meta,
+body[data-color-scheme=auto] .highlight .meta-keyword,
+body[data-color-scheme=auto] .highlight .attribute,
+body[data-color-scheme=auto] .highlight .number,
+body[data-color-scheme=auto] .highlight .selector-class,
+body[data-color-scheme=light] .highlight .attr,
+body[data-color-scheme=light] .highlight .meta,
+body[data-color-scheme=light] .highlight .meta-keyword,
+body[data-color-scheme=light] .highlight .attribute,
+body[data-color-scheme=light] .highlight .number,
+body[data-color-scheme=light] .highlight .selector-class {
+  color: #005cc5;
+}
+body[data-color-scheme=auto] .highlight .string,
+body[data-color-scheme=light] .highlight .string {
+  color: #032f62;
+}
+body[data-color-scheme=auto] .highlight .symbol,
+body[data-color-scheme=light] .highlight .symbol {
+  color: #005cc5;
+}
+body[data-color-scheme=auto] .highlight .selector-tag,
+body[data-color-scheme=light] .highlight .selector-tag {
+  color: #22863a;
+}
+body[data-color-scheme=auto] .highlight .built_in,
+body[data-color-scheme=light] .highlight .built_in {
+  color: #6f42c1;
+}
+body[data-color-scheme=auto] .highlight .keyword,
+body[data-color-scheme=light] .highlight .keyword {
+  color: #d73a49;
+}
+
+@media (prefers-color-scheme: dark) {
+  body[data-color-scheme=auto] .highlight .name {
+    color: #7ee787;
+  }
+  body[data-color-scheme=auto] .highlight .attr,
+  body[data-color-scheme=auto] .highlight .meta,
+  body[data-color-scheme=auto] .highlight .meta-keyword,
+  body[data-color-scheme=auto] .highlight .attribute,
+  body[data-color-scheme=auto] .highlight .number,
+  body[data-color-scheme=auto] .highlight .selector-class {
+    color: #79c0ff;
+  }
+  body[data-color-scheme=auto] .highlight .string {
+    color: #a5d6ff;
+  }
+  body[data-color-scheme=auto] .highlight .symbol {
+    color: #79b8ff;
+  }
+  body[data-color-scheme=auto] .highlight .selector-tag {
+    color: #7ee787;
+  }
+  body[data-color-scheme=auto] .highlight .built_in {
+    color: #d2a8ff;
+  }
+  body[data-color-scheme=auto] .highlight .keyword {
+    color: #ff7b72;
+  }
+}
+body[data-color-scheme=dark] .highlight .name {
+  color: #7ee787;
+}
+body[data-color-scheme=dark] .highlight .attr,
+body[data-color-scheme=dark] .highlight .meta,
+body[data-color-scheme=dark] .highlight .meta-keyword,
+body[data-color-scheme=dark] .highlight .attribute,
+body[data-color-scheme=dark] .highlight .number,
+body[data-color-scheme=dark] .highlight .selector-class {
+  color: #79c0ff;
+}
+body[data-color-scheme=dark] .highlight .string {
+  color: #a5d6ff;
+}
+body[data-color-scheme=dark] .highlight .symbol {
+  color: #79b8ff;
+}
+body[data-color-scheme=dark] .highlight .selector-tag {
+  color: #7ee787;
+}
+body[data-color-scheme=dark] .highlight .built_in {
+  color: #d2a8ff;
+}
+body[data-color-scheme=dark] .highlight .keyword {
+  color: #ff7b72;
+}
+/* ===== css/components/card.css ===== */
+.card-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 20px 16px;
+  max-width: 1000px;
+  margin: auto;
+  padding: 0 16px;
+}
+@media (max-width: 1000px) {
+  .card-grid {
+    max-width: 800px;
+  }
+}
+@media (max-width: 800px) {
+  .card-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card {
+  overflow: hidden;
+  border-radius: var(--radius-large);
+}
+@container document-body style(--config-corner-squircle: true) {
+  @supports (corner-shape: squircle) {
+    .card {
+      corner-shape: squircle;
+      --radius-tiny: 10px;
+      --radius-small: 20px;
+      --radius-medium: 30px;
+      --radius-large: 40px;
+      --radius-full: 999px;
+    }
+    .card * {
+      --radius-tiny: 4px;
+      --radius-small: 8px;
+      --radius-medium: 12px;
+      --radius-large: 16px;
+      --radius-full: 999px;
+    }
+  }
+}
+.card {
+  background-color: var(--color-background-secondary);
+  display: flex;
+  flex-direction: column;
+}
+.card .cover-img {
+  overflow: hidden;
+  height: 266px;
+}
+.card .cover-img img {
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+  filter: brightness(1);
+  transition: transform 400ms cubic-bezier(0.4, 0, 0.25, 1), filter 400ms cubic-bezier(0.4, 0, 0.25, 1);
+}
+.card:hover .cover-img img {
+  transform: scale(1.03);
+  filter: brightness(0.85);
+}
+.card .content {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.card .content .title,
+.card .content .description {
+  margin: 0;
+}
+.card .content .title {
+  font-weight: bold;
+  font-size: 24px;
+  color: var(--color-text-primary);
+  text-decoration: none;
+  padding: 0;
+}
+.card .content .description {
+  font-size: 17px;
+  color: var(--color-text-secondary);
+  padding: 0;
+}
+.card .actions {
+  padding: 16px;
+  padding-top: 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: auto;
+}
+.card .actions .left,
+.card .actions .right {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+.card .actions .right {
+  justify-content: flex-end;
+}
+/* ===== css/components/button.css ===== */
+.action-button-primary {
+  font-size: 16px;
+  line-height: 1;
+  vertical-align: middle;
+  background-color: var(--color-background-accent);
+  color: var(--color-background-accent-contrast);
+  padding: 6px 12px;
+  display: inline-block;
+  border: none;
+  border-radius: var(--radius-full);
+  text-decoration: none;
+  transition: 0.2s;
+}
+.action-button-primary:hover, .action-button-primary:focus-visible {
+  background-color: var(--color-background-accent-hover);
+  text-decoration: none;
+}
+.action-button-primary:active {
+  background-color: var(--color-background-accent-active);
+}
+/* ===== css/components/badge.css ===== */
+.badge {
+  font-size: 16px;
+  line-height: 1;
+  background-color: var(--color-background-accent-lite);
+  color: var(--color-text-accent);
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+  height: -moz-min-content;
+  height: min-content;
+  display: inline-block;
+}
+.badge.warning {
+  background-color: var(--color-background-warning);
+  color: var(--color-text-warning);
+}
+.badge.secondary {
+  background-color: var(--color-background-secondary);
+  color: var(--color-text-secondary);
+}
+.badge.success {
+  background-color: var(--color-background-success);
+  color: var(--color-text-success);
+}
+/* ===== css/components/utilities.css ===== */
+.block-large {
+  max-width: 1000px;
+  margin: auto;
+}
+
+.no-select {
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none;
+}
+
+.text-left {
+  text-align: left;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.text-uppercase {
+  text-transform: uppercase;
+}
+
+.text-lowercase {
+  text-transform: lowercase;
+}
+
+.text-capitalize {
+  text-transform: capitalize;
+}
+
+@container document-body style(--config-corner-squircle: true) {
+  @supports (corner-shape: squircle) {
+    .corner-squircle {
+      corner-shape: squircle;
+      --radius-tiny: 10px;
+      --radius-small: 20px;
+      --radius-medium: 30px;
+      --radius-large: 40px;
+      --radius-full: 999px;
+    }
+    .corner-squircle * {
+      --radius-tiny: 4px;
+      --radius-small: 8px;
+      --radius-medium: 12px;
+      --radius-large: 16px;
+      --radius-full: 999px;
+    }
+  }
+}
+
+@container document-body style(--config-corner-squircle: true) {
+  @supports (corner-shape: initial) {
+    .no-corner-squircle {
+      corner-shape: initial;
+      --radius-tiny: 4px;
+      --radius-small: 8px;
+      --radius-medium: 12px;
+      --radius-large: 16px;
+      --radius-full: 999px;
+    }
+  }
+}
+/* ===== css/components/carousel.css ===== */
+.carousel {
+  max-width: 100%;
+  overflow-x: scroll;
+  display: flex;
+  gap: 12px;
+  padding-left: max((100% - 800px) / 2, 16px);
+  padding-right: max((100% - 800px) / 2, 16px);
+}
+.carousel .carousel-item {
+  width: auto;
+  height: 320px;
+  max-height: 80svh;
+  margin: 0;
+  padding: 0;
+  border-radius: var(--radius-medium);
+}
+@container document-body style(--config-corner-squircle: true) {
+  @supports (corner-shape: squircle) {
+    .carousel .carousel-item {
+      corner-shape: squircle;
+      --radius-tiny: 10px;
+      --radius-small: 20px;
+      --radius-medium: 30px;
+      --radius-large: 40px;
+      --radius-full: 999px;
+    }
+    .carousel .carousel-item * {
+      --radius-tiny: 4px;
+      --radius-small: 8px;
+      --radius-medium: 12px;
+      --radius-large: 16px;
+      --radius-full: 999px;
+    }
+  }
+}
+.carousel > figure {
+  margin: 0;
+  padding: 0 !important;
+}
+/* ===== css/nav.css ===== */
+nav {
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  transition: height 0.4s cubic-bezier(0.86, 0, 0.07, 1);
+}
+[data-nav-blur-gradient=false] nav {
+  background-color: var(--color-background-secondary-translucent);
+  backdrop-filter: var(--filter-blur);
+}
+nav .inner {
+  max-width: 980px;
+  margin: auto;
+  padding: 0 16px;
+  display: flex;
+  justify-content: space-between;
+}
+nav .inner a {
+  text-decoration: none;
+  color: var(--color-text-secondary);
+}
+nav .inner .title {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 48px;
+  margin: 0;
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+nav .inner .nav-arrow {
+  display: none;
+}
+nav .inner .nav-items {
+  display: flex;
+}
+nav .inner .nav-items .nav-item {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 16px;
+  padding: 0 16px;
+  transition: color 0.35s;
+}
+nav .inner .nav-items .nav-item:hover, nav .inner .nav-items .nav-item:focus-visible {
+  color: var(--color-text-secondary-hover);
+}
+@media (max-width: 600px) {
+  nav .inner .nav-items .nav-item {
+    padding: 0 4px;
+  }
+}
+nav .inner .nav-items .nav-item.is-icon {
+  font-size: 24px;
+  padding: 0 4px;
+}
+nav .inner .nav-items .nav-item-home {
+  display: none;
+}
+@media (max-width: 600px) {
+  nav {
+    height: 48px;
+    overflow: hidden;
+  }
+  nav .inner {
+    display: block;
+  }
+  nav .inner .title {
+    pointer-events: none;
+    justify-content: flex-start;
+    transition-property: transform, opacity;
+    transition-duration: 0.2s;
+    transition-delay: 0.35s;
+  }
+  nav .inner .nav-arrow {
+    display: block;
+  }
+  nav .inner .nav-arrow::before, nav .inner .nav-arrow::after {
+    content: "";
+    background-color: var(--color-text-secondary);
+    display: block;
+    position: absolute;
+    top: 28px;
+    width: 12px;
+    height: 1px;
+    transition: transform 0.6s cubic-bezier(0.86, 0, 0.07, 1), transform-origin 0.6s cubic-bezier(0.86, 0, 0.07, 1), top 0.6s cubic-bezier(0.86, 0, 0.07, 1);
+  }
+  nav .inner .nav-arrow::before {
+    transform-origin: 100% 100%;
+    transform: rotate(40deg) scaleY(1.5);
+    right: 50%;
+  }
+  nav .inner .nav-arrow::after {
+    transform-origin: 0% 100%;
+    transform: rotate(-40deg) scaleY(1.5);
+    left: 50%;
+  }
+  nav .inner .nav-items {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+  nav .inner .nav-items .nav-item:not(.is-icon) {
+    justify-content: flex-start;
+    width: 100%;
+  }
+  nav .inner .nav-items .nav-item {
+    height: 48px;
+    pointer-events: none;
+    text-align: left;
+    transform: translate(0, -10%);
+    opacity: 0;
+    transition: transform 0.4s, opacity 0.4s, color 0.5s;
+  }
+  nav .inner .nav-items .nav-item.is-icon {
+    display: inline-flex;
+  }
+  nav .inner .nav-items .nav-item-home {
+    display: flex;
+  }
+  .nav-open nav {
+    height: var(--open-height);
+  }
+  .nav-open nav .title {
+    transform: translate(0, 8px);
+    opacity: 0;
+    transition-delay: 0s;
+  }
+  .nav-open nav .nav-arrow::before, .nav-open nav .nav-arrow::after {
+    top: 16px;
+  }
+  .nav-open nav .nav-arrow::before {
+    transform-origin: 100% 0%;
+    transform: rotate(-40deg) scaleY(1.5);
+  }
+  .nav-open nav .nav-arrow::after {
+    transform-origin: 0% 0%;
+    transform: rotate(40deg) scaleY(1.5);
+  }
+  .nav-open nav .nav-items .nav-item {
+    pointer-events: initial;
+    transform: translate(0, 0%);
+    opacity: 1;
+    transition: transform 0.4s calc(var(--index) * 0.05s + 0.1s), opacity 0.4s calc(var(--index) * 0.05s + 0.1s), color 0.5s;
+  }
+}
+
+.nav-mask > div {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background-color: var(--color-background-primary-translucent);
+  backdrop-filter: blur(1px);
+  -webkit-mask-image: linear-gradient(to bottom, #000, transparent);
+          mask-image: linear-gradient(to bottom, #000, transparent);
+  -webkit-mask-composite: destination-in;
+          mask-composite: destination-in;
+  pointer-events: none;
+  z-index: 1000;
+  transition: height 0.6s cubic-bezier(0.86, 0, 0.07, 1), backdrop-filter 0.6s cubic-bezier(0.86, 0, 0.07, 1);
+}
+.nav-open .nav-mask > div {
+  backdrop-filter: blur(36px);
+}
+.nav-mask > div {
+  --height: 100px;
+  height: calc(var(--height) / pow(1.2, var(--sharp) - 1));
+}
+@media (max-width: 600px) {
+  .nav-open .nav-mask > div {
+    height: calc(var(--open-height) * 4 / pow(1.2, var(--sharp) - 1));
+  }
+}
+/* ===== css/paginator.css ===== */
+.paginator {
+  display: block;
+  text-align: center;
+  margin: 32px 8px;
+}
+.paginator > a, .paginator > span {
+  height: 32px;
+  border-radius: var(--radius-small);
+  display: inline-flex;
+  align-items: center;
+  padding: 0 12px;
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none;
+  color: var(--color-text-primary);
+  transition-property: background-color, color;
+  transition-duration: 0.2s;
+  --radius-full: 16px;
+}
+.paginator > a:hover, .paginator > a:focus-visible, .paginator > span:hover, .paginator > span:focus-visible {
+  background-color: var(--color-background-primary-hover);
+  color: var(--color-text-primary-hover);
+  text-decoration: none;
+}
+.paginator > a:active, .paginator > span:active {
+  background-color: var(--color-background-primary-active);
+  color: var(--color-text-primary-active);
+}
+.paginator > a.prev, .paginator > span.prev {
+  padding-left: 14px;
+  border-top-left-radius: var(--radius-full);
+  border-bottom-left-radius: var(--radius-full);
+}
+.paginator > a.next, .paginator > span.next {
+  padding-right: 14px;
+  border-top-right-radius: var(--radius-full);
+  border-bottom-right-radius: var(--radius-full);
+}
+.paginator > a.current, .paginator > span.current {
+  color: var(--color-text-secondary);
+}
+.paginator > a.current:hover, .paginator > span.current:hover {
+  background-color: transparent;
+}
+/* ===== css/footer.css ===== */
+footer {
+  background-color: var(--color-background-underlying);
+  border-top: 1px solid var(--color-border-primary);
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none;
+}
+footer > .inner {
+  max-width: 980px;
+  margin: auto;
+  padding: 32px 16px;
+}
+footer .links {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+}
+@media (max-width: 600px) {
+  footer .links {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 400px) {
+  footer .links {
+    grid-template-columns: 1fr;
+  }
+}
+footer .group {
+  margin: 0;
+  margin-bottom: 16px;
+}
+footer .title {
+  font-size: 17px;
+  margin: 0;
+  margin-bottom: 8px;
+}
+footer .item {
+  color: var(--color-text-secondary);
+  display: block;
+}
+footer .footer-extra-description {
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  display: block;
+  margin-top: 12px;
+  margin-bottom: -12px;
+}
+footer .color-scheme-toggle {
+  display: flex;
+  padding: 1px;
+  gap: 1px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-background-accent);
+  margin-top: 16px;
+  width: -moz-max-content;
+  width: max-content;
+}
+footer .color-scheme-toggle label {
+  display: flex;
+}
+footer .color-scheme-toggle label input {
+  position: absolute;
+  width: 0px;
+  height: 0px;
+  margin: 0;
+}
+footer .color-scheme-toggle label input:checked + span {
+  color: var(--color-background-accent-contrast);
+  background-color: var(--color-background-accent);
+}
+footer .color-scheme-toggle label span {
+  font-size: 12px;
+  padding: 4px 2px;
+  border-radius: var(--radius-full);
+  color: var(--color-background-accent);
+  width: 40px;
+  display: block;
+  text-align: center;
+}
+/* ===== css/post-list.css ===== */
+.post-list {
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px 16px;
+  max-width: 980px;
+  margin: auto;
+  margin-bottom: 32px;
+}
+@media (max-width: 600px) {
+  .post-list {
+    grid-template-columns: 1fr;
+    max-width: 366px;
+  }
+}
+.post-list.not-index {
+  margin-top: 100px;
+}
+
+.post-list-item {
+  overflow: hidden;
+  border-radius: var(--radius-large);
+}
+@container document-body style(--config-corner-squircle: true) {
+  @supports (corner-shape: squircle) {
+    .post-list-item {
+      corner-shape: squircle;
+      --radius-tiny: 10px;
+      --radius-small: 20px;
+      --radius-medium: 30px;
+      --radius-large: 40px;
+      --radius-full: 999px;
+    }
+    .post-list-item * {
+      --radius-tiny: 4px;
+      --radius-small: 8px;
+      --radius-medium: 12px;
+      --radius-large: 16px;
+      --radius-full: 999px;
+    }
+  }
+}
+.post-list-item {
+  background-color: var(--color-background-secondary);
+}
+.post-list-item > a {
+  color: var(--color-text-primary);
+  text-decoration: none;
+  display: block;
+  height: 100%;
+}
+.post-list-item > a .cover-img {
+  overflow: hidden;
+  height: 266px;
+}
+.post-list-item > a .cover-img img {
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+  filter: brightness(1);
+  transition: scale 400ms cubic-bezier(0.4, 0, 0.25, 1), filter 400ms cubic-bezier(0.4, 0, 0.25, 1);
+}
+.post-list-item > a:hover .cover-img img, .post-list-item > a:focus-visible .cover-img img {
+  scale: 1.03;
+  filter: brightness(0.85);
+}
+.post-list-item > a:active .cover-img img {
+  scale: 1;
+  filter: brightness(0.65);
+}
+.post-list-item > a .title {
+  font-size: 24px;
+  line-height: 1.16667;
+  font-weight: 700;
+  max-height: 7em;
+  overflow: hidden;
+}
+.post-list-item > a .content {
+  padding: 32px;
+}
+.post-list-item > a .categories {
+  color: var(--color-text-accent);
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+.post-list-item > a .categories span {
+  display: block;
+  font-size: 11px;
+  margin-right: 6px;
+  text-decoration: none;
+}
+.post-list-item > a .excerpt {
+  margin-top: 12px;
+  font-weight: normal;
+  font-size: 15px;
+  color: var(--color-text-tertiary);
+}
+.post-list-item > a .excerpt > * {
+  margin-top: 8px;
+  margin-bottom: 8px;
+  padding-left: 0;
+  padding-right: 0;
+}
+@media (max-width: 800px) {
+  .post-list-item > a .content {
+    font-size: 12px;
+  }
+}
+.post-list-item > a .time {
+  font-size: 14px;
+  line-height: 1.28577;
+  font-weight: 600;
+  display: block;
+  margin-top: 12px;
+  color: var(--color-text-secondary);
+}
+/* ===== css/toc.css ===== */
+.toc > p {
+  margin: 0;
+}
+.toc > p > a {
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  display: inline-block;
+  padding: 8px 0;
+  padding-left: 12px;
+  border-left: 1px solid var(--color-border-primary);
+  transition: color 0.2s, border-color 0.2s;
+}
+.toc > p > a:hover, .toc > p > a:focus-visible {
+  color: var(--color-text-secondary-hover);
+  text-decoration: none;
+  border-color: var(--color-text-secondary-hover);
+}
+/* ===== css/post.css ===== */
+body {
+  margin-top: 0;
+}
+
+.post {
+  margin-bottom: 64px;
+}
+
+#main-content > * > .meta {
+  margin-top: 128px;
+}
+#main-content > * > .meta > * {
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0 16px;
+}
+#main-content > * > .meta .categories {
+  color: var(--color-text-accent);
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+#main-content > * > .meta .categories a {
+  font-size: 13px;
+  margin-right: 6px;
+  text-decoration: none;
+}
+#main-content > * > .meta .categories a:last-child {
+  margin-right: 0;
+}
+#main-content > * > .meta .date {
+  display: block;
+  color: var(--color-text-secondary);
+  font-weight: 600;
+}
+#main-content > * > .meta .title {
+  font-size: 48px;
+  margin-top: 16px;
+}
+
+.post > .cover {
+  max-width: 100%;
+  overflow: clip visible;
+}
+.post > .cover > .cover-img {
+  --h: 300px;
+  /* https://larsenwork.com/easing-gradients/ */
+  -webkit-mask-image: linear-gradient(to bottom, hsl(0, 0%, 0%) 0%, hsla(0, 0%, 0%, 0.987) 8.1%, hsla(0, 0%, 0%, 0.951) 15.5%, hsla(0, 0%, 0%, 0.896) 22.5%, hsla(0, 0%, 0%, 0.825) 29%, hsla(0, 0%, 0%, 0.741) 35.3%, hsla(0, 0%, 0%, 0.648) 41.2%, hsla(0, 0%, 0%, 0.55) 47.1%, hsla(0, 0%, 0%, 0.45) 52.9%, hsla(0, 0%, 0%, 0.352) 58.8%, hsla(0, 0%, 0%, 0.259) 64.7%, hsla(0, 0%, 0%, 0.175) 71%, hsla(0, 0%, 0%, 0.104) 77.5%, hsla(0, 0%, 0%, 0.049) 84.5%, hsla(0, 0%, 0%, 0.013) 91.9%, hsla(0, 0%, 0%, 0) 100%);
+          mask-image: linear-gradient(to bottom, hsl(0, 0%, 0%) 0%, hsla(0, 0%, 0%, 0.987) 8.1%, hsla(0, 0%, 0%, 0.951) 15.5%, hsla(0, 0%, 0%, 0.896) 22.5%, hsla(0, 0%, 0%, 0.825) 29%, hsla(0, 0%, 0%, 0.741) 35.3%, hsla(0, 0%, 0%, 0.648) 41.2%, hsla(0, 0%, 0%, 0.55) 47.1%, hsla(0, 0%, 0%, 0.45) 52.9%, hsla(0, 0%, 0%, 0.352) 58.8%, hsla(0, 0%, 0%, 0.259) 64.7%, hsla(0, 0%, 0%, 0.175) 71%, hsla(0, 0%, 0%, 0.104) 77.5%, hsla(0, 0%, 0%, 0.049) 84.5%, hsla(0, 0%, 0%, 0.013) 91.9%, hsla(0, 0%, 0%, 0) 100%);
+  -webkit-mask-composite: destination-in;
+          mask-composite: destination-in;
+  height: var(--h);
+  margin-bottom: calc(var(--h) * -0.6);
+  -o-object-fit: cover;
+     object-fit: cover;
+  pointer-events: none;
+}
+@supports (animation-timeline: scroll()) {
+  .post > .cover > .cover-img {
+    --range: calc(var(--h) * 3);
+    --offset-coefficient: 0.5;
+  }
+  @keyframes cover-exit {
+    100% {
+      opacity: 0;
+      scale: 1.2;
+      margin-top: calc(var(--range) * var(--offset-coefficient));
+      margin-bottom: calc(var(--range) * -1 * var(--offset-coefficient));
+      filter: var(--filter-blur);
+    }
+  }
+  .post > .cover > .cover-img {
+    will-change: filter, margin-top, margin-bottom, opacity, scale;
+    animation-name: cover-exit;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: scroll();
+    animation-range: 0 var(--range);
+  }
+}
+.post > .content {
+  margin-top: 64px;
+  font-size: 19px;
+  line-height: 1.4211;
+  font-weight: 400;
+}
+.post {
+  /* only `& > .content > pre`, do not include <pre /> in <figure /> */
+}
+.post > .content > p, .post > .content > h1, .post > .content > h2, .post > .content > h3, .post > .content > h4, .post > .content > h5, .post > .content > h6, .post > .content > figure, .post > .content > pre, .post > .content > .divider,
+.post .container, .post > .content > hr, .post > aside > .toc, .post > .content > blockquote, .post > .content > table, .post > .content > video, .post > .content > ul, .post > .content > ol, .post > .content > .katex,
+.post .about {
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0 16px;
+}
+.post > .content p img, .post > .content .block-large img, .post > .content figure img {
+  border-radius: var(--radius-medium);
+}
+@container document-body style(--config-corner-squircle: true) {
+  @supports (corner-shape: squircle) {
+    .post > .content p img, .post > .content .block-large img, .post > .content figure img {
+      corner-shape: squircle;
+      --radius-tiny: 10px;
+      --radius-small: 20px;
+      --radius-medium: 30px;
+      --radius-large: 40px;
+      --radius-full: 999px;
+    }
+    .post > .content p img *, .post > .content .block-large img *, .post > .content figure img * {
+      --radius-tiny: 4px;
+      --radius-small: 8px;
+      --radius-medium: 12px;
+      --radius-large: 16px;
+      --radius-full: 999px;
+    }
+  }
+}
+@media (max-width: 1000px) {
+  .post > .content .block-large img {
+    border-radius: 0;
+  }
+}
+.post > .content table, .post > .content video {
+  display: block;
+}
+.post > .content table {
+  padding: 0;
+  border-collapse: collapse;
+  border-radius: var(--radius-medium);
+}
+@container document-body style(--config-corner-squircle: true) {
+  @supports (corner-shape: squircle) {
+    .post > .content table {
+      corner-shape: squircle;
+      --radius-tiny: 10px;
+      --radius-small: 20px;
+      --radius-medium: 30px;
+      --radius-large: 40px;
+      --radius-full: 999px;
+    }
+    .post > .content table * {
+      --radius-tiny: 4px;
+      --radius-small: 8px;
+      --radius-medium: 12px;
+      --radius-large: 16px;
+      --radius-full: 999px;
+    }
+  }
+}
+.post > .content table {
+  max-width: 800px;
+  overflow-x: auto;
+}
+.post > .content table tr {
+  background-color: var(--color-background-secondary);
+}
+.post > .content table tr:nth-child(even) {
+  background-color: transparent;
+}
+.post > .content table th,
+.post > .content table td {
+  margin: 0;
+  padding: 6px 12px;
+}
+.post > .content table th {
+  border-bottom: 1px solid var(--color-border-primary);
+}
+.post > .content table thead tr th:first-child {
+  border-top-left-radius: var(--radius-medium);
+}
+@container document-body style(--config-corner-squircle: true) {
+  @supports (corner-shape: squircle) {
+    .post > .content table thead tr th:first-child {
+      corner-shape: squircle;
+      --radius-tiny: 10px;
+      --radius-small: 20px;
+      --radius-medium: 30px;
+      --radius-large: 40px;
+      --radius-full: 999px;
+    }
+    .post > .content table thead tr th:first-child * {
+      --radius-tiny: 4px;
+      --radius-small: 8px;
+      --radius-medium: 12px;
+      --radius-large: 16px;
+      --radius-full: 999px;
+    }
+  }
+}
+.post > .content table thead tr th:last-child {
+  border-top-right-radius: var(--radius-medium);
+}
+@container document-body style(--config-corner-squircle: true) {
+  @supports (corner-shape: squircle) {
+    .post > .content table thead tr th:last-child {
+      corner-shape: squircle;
+      --radius-tiny: 10px;
+      --radius-small: 20px;
+      --radius-medium: 30px;
+      --radius-large: 40px;
+      --radius-full: 999px;
+    }
+    .post > .content table thead tr th:last-child * {
+      --radius-tiny: 4px;
+      --radius-small: 8px;
+      --radius-medium: 12px;
+      --radius-large: 16px;
+      --radius-full: 999px;
+    }
+  }
+}
+.post > .content table tbody tr:last-child td:first-child {
+  border-bottom-left-radius: var(--radius-medium);
+}
+@container document-body style(--config-corner-squircle: true) {
+  @supports (corner-shape: squircle) {
+    .post > .content table tbody tr:last-child td:first-child {
+      corner-shape: squircle;
+      --radius-tiny: 10px;
+      --radius-small: 20px;
+      --radius-medium: 30px;
+      --radius-large: 40px;
+      --radius-full: 999px;
+    }
+    .post > .content table tbody tr:last-child td:first-child * {
+      --radius-tiny: 4px;
+      --radius-small: 8px;
+      --radius-medium: 12px;
+      --radius-large: 16px;
+      --radius-full: 999px;
+    }
+  }
+}
+.post > .content table tbody tr:last-child td:last-child {
+  border-bottom-right-radius: var(--radius-medium);
+}
+@container document-body style(--config-corner-squircle: true) {
+  @supports (corner-shape: squircle) {
+    .post > .content table tbody tr:last-child td:last-child {
+      corner-shape: squircle;
+      --radius-tiny: 10px;
+      --radius-small: 20px;
+      --radius-medium: 30px;
+      --radius-large: 40px;
+      --radius-full: 999px;
+    }
+    .post > .content table tbody tr:last-child td:last-child * {
+      --radius-tiny: 4px;
+      --radius-small: 8px;
+      --radius-medium: 12px;
+      --radius-large: 16px;
+      --radius-full: 999px;
+    }
+  }
+}
+@media (max-width: 800px) {
+  .post > .content table,
+  .post > .content table thead tr th:first-child,
+  .post > .content table thead tr th:last-child,
+  .post > .content table tbody tr:last-child td:first-child,
+  .post > .content table tbody tr:last-child td:last-child {
+    border-radius: 0;
+  }
+}
+.post > .content video {
+  max-width: 100%;
+  padding: 0;
+}
+.post > .content .highlight, .post > .content > pre {
+  overflow-x: auto;
+  overflow-y: hidden;
+  background-color: var(--color-background-secondary);
+  border-radius: var(--radius-medium);
+}
+@container document-body style(--config-corner-squircle: true) {
+  @supports (corner-shape: squircle) {
+    .post > .content .highlight, .post > .content > pre {
+      corner-shape: squircle;
+      --radius-tiny: 10px;
+      --radius-small: 20px;
+      --radius-medium: 30px;
+      --radius-large: 40px;
+      --radius-full: 999px;
+    }
+    .post > .content .highlight *, .post > .content > pre * {
+      --radius-tiny: 4px;
+      --radius-small: 8px;
+      --radius-medium: 12px;
+      --radius-large: 16px;
+      --radius-full: 999px;
+    }
+  }
+}
+.post > .content .highlight, .post > .content > pre {
+  padding: 0;
+  max-width: 800px;
+}
+@media (max-width: 800px) {
+  .post > .content .highlight, .post > .content > pre {
+    border-radius: 0;
+  }
+}
+.post > .content .highlight * {
+  border: none;
+}
+.post > .content .highlight .gutter {
+  padding-left: 16px;
+  position: sticky;
+  left: 0;
+  text-align: right;
+}
+.post > .content > pre {
+  max-width: 752px;
+  padding: 20px 24px;
+}
+.post > .content > pre * > code {
+  background-color: transparent;
+}
+.post > .content ul, .post > .content ol {
+  padding: 0 16px;
+  padding-left: 32px;
+  margin-block-start: 1em;
+  margin-block-end: 1em;
+  max-width: 768px;
+}
+.post > .content blockquote {
+  max-width: 768px;
+  padding: 0 8px;
+}
+.post > .content figure figcaption {
+  text-align: center;
+  font-size: 16px;
+  color: var(--color-text-secondary);
+}
+.post {
+  /* for [hexo-math](https://github.com/hexojs/hexo-math): */
+}
+.post > .content > p:has(mjx-container[display=true]) {
+  max-width: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  text-align: center;
+}
+.post > .content > .katex {
+  display: block;
+  text-align: center;
+}
+.post .tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.post .tags .icon {
+  font-size: 14px;
+  display: block;
+  margin-right: 2px;
+}
+.post .tags .tag {
+  font-size: 14px;
+  display: block;
+  height: 14px;
+}
+.post .about {
+  border-radius: var(--radius-medium);
+}
+@container document-body style(--config-corner-squircle: true) {
+  @supports (corner-shape: squircle) {
+    .post .about {
+      corner-shape: squircle;
+      --radius-tiny: 10px;
+      --radius-small: 20px;
+      --radius-medium: 30px;
+      --radius-large: 40px;
+      --radius-full: 999px;
+    }
+    .post .about * {
+      --radius-tiny: 4px;
+      --radius-small: 8px;
+      --radius-medium: 12px;
+      --radius-large: 16px;
+      --radius-full: 999px;
+    }
+  }
+}
+.post .about {
+  background-color: var(--color-background-secondary);
+  max-width: 768px;
+  padding: 16px;
+  margin: 64px auto;
+}
+@media (max-width: 800px) {
+  .post .about {
+    border-radius: 0;
+  }
+}
+.post .about h2,
+.post .about .details,
+.post .about .tags, .post .about > .extra {
+  margin-top: 0;
+  margin-bottom: 16px;
+}
+.post .about h2:last-child,
+.post .about .details:last-child,
+.post .about .tags:last-child, .post .about > .extra:last-child {
+  margin-bottom: 0;
+}
+.post .about > .extra {
+  font-size: 15px;
+}
+.post > .content h1 > .headerlink,
+.post > .content h2 > .headerlink,
+.post > .content h3 > .headerlink,
+.post > .content h4 > .headerlink,
+.post > .content h5 > .headerlink,
+.post > .content h6 > .headerlink {
+  opacity: 0;
+  color: var(--color-text-tertiary);
+  font-weight: normal;
+  position: absolute;
+  padding-right: 6px;
+  transform: translateX(-100%);
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+.post > .content h1 > .headerlink::before,
+.post > .content h2 > .headerlink::before,
+.post > .content h3 > .headerlink::before,
+.post > .content h4 > .headerlink::before,
+.post > .content h5 > .headerlink::before,
+.post > .content h6 > .headerlink::before {
+  content: "#";
+}
+.post > .content h1:hover > .headerlink,
+.post > .content h1 .headerlink:hover,
+.post > .content h1 .headerlink:focus-visible,
+.post > .content h2:hover > .headerlink,
+.post > .content h2 .headerlink:hover,
+.post > .content h2 .headerlink:focus-visible,
+.post > .content h3:hover > .headerlink,
+.post > .content h3 .headerlink:hover,
+.post > .content h3 .headerlink:focus-visible,
+.post > .content h4:hover > .headerlink,
+.post > .content h4 .headerlink:hover,
+.post > .content h4 .headerlink:focus-visible,
+.post > .content h5:hover > .headerlink,
+.post > .content h5 .headerlink:hover,
+.post > .content h5 .headerlink:focus-visible,
+.post > .content h6:hover > .headerlink,
+.post > .content h6 .headerlink:hover,
+.post > .content h6 .headerlink:focus-visible {
+  opacity: 1;
+}
+.post > .content > h1 {
+  font-size: 36px;
+}
+.post > .content > h2 {
+  font-size: 30px;
+}
+.post > .content > h3 {
+  font-size: 26px;
+}
+.post > .content > h4 {
+  font-size: 20px;
+}
+.post > .content > h5 {
+  font-size: 16px;
+}
+.post > .content > h6 {
+  font-size: 14px;
+}
+.post .post-prev-next {
+  display: flex;
+  justify-content: space-between;
+  display: flex;
+}
+.post .post-prev-next > a {
+  width: 50%;
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  display: flex;
+  transition: color 0.2s;
+}
+.post .post-prev-next > a:hover, .post .post-prev-next > a:focus-visible {
+  color: var(--color-text-secondary-hover);
+}
+.post .post-prev-next .text {
+  display: flex;
+  flex-direction: column;
+}
+.post .post-prev-next .prev .text .title,
+.post .post-prev-next .prev .text .label,
+.post .post-prev-next .next .text .title,
+.post .post-prev-next .next .text .label {
+  margin: 0;
+}
+.post .post-prev-next .prev .text .label,
+.post .post-prev-next .next .text .label {
+  margin-bottom: 4px;
+  color: var(--color-text-secondary);
+}
+.post .post-prev-next .prev {
+  justify-content: flex-end;
+  text-align: right;
+}
+.post .post-prev-next .prev .text {
+  align-items: flex-end;
+}
+.post .post-prev-next .next {
+  justify-content: flex-start;
+  text-align: left;
+}
+.post .post-prev-next .next .text {
+  align-items: flex-start;
+}
+/* ===== css/scroll-reveal.css ===== */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(60px);
+}
+.scroll-reveal.scroll-reveal-show {
+  animation: 0.8s cubic-bezier(0.2, 0.2, 0.2, 1) 0.15s forwards scroll-reveal;
+}
+
+@keyframes scroll-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* ===== css/view-transition.css ===== */
+@view-transition {
+  navigation: auto;
+}
+@keyframes view-transition-fade-out {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes view-transition-fade-in {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+::view-transition-old(root) {
+  animation: 0.2s ease-in forwards view-transition-fade-out;
+}
+
+::view-transition-new(root) {
+  animation: 0.35s cubic-bezier(0.2, 0.2, 0.2, 1) 0.25s both view-transition-fade-in;
+}
+
+nav {
+  view-transition-name: nav;
+}
+/* ===== css/inject-head.css ===== */
+/* 长 URL（如参考文献裸链接）在窄屏可断行，防止横向溢出撑破导航栏 */
+.post .content a {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+/* ★ 行内代码也要能断行（2026-10-08 实测补）：
+   正文里一个 484px 宽的行内 <code>（如
+   `getComputedStyle(document.body).getPropertyValue('--twk-theme')`）
+   在 390px 视口下（正文可用宽仅 358px）不可断 → 把整页撑到 516px，
+   症状是整页可横向拖动、导航栏被推出屏幕。
+   注意 :not(pre) —— 不动代码块里的 <code>（那里靠 overflow-x 滚动，不该折行）。
+   用 .post .content（而非 #main-content）是为了顺带覆盖评论区正文里的行内代码。 */
+.post .content :not(pre) > code,
+.post .content a code {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+/* 剧透/模糊条（移植自 MrWillCom 博客）：文章里写 <span class="spoiler">文字</span>，
+   默认模糊遮挡，悬停显示。原版 CSS 来自 MrWillCom/MrWillCom.github.io 文章内联 style */
+.spoiler {
+  filter: blur(5px);
+  opacity: 0.6;
+  transition-property: filter, opacity;
+  transition-duration: 0.15s;
+}
+.spoiler:hover {
+  filter: none;
+  opacity: 1;
+}
+/* 文章"最后更新于"提示（scripts/updated-date.js 自动注入，仅单篇文章末尾显示） */
+.post-updated {
+  margin: 2.5em 0 0;
+  font-size: 0.85em;
+  opacity: 0.55;
+  text-align: center;
+}
+/* 触摸设备（hover:none + pointer:coarse = 纯触摸手机/平板）禁用导航毛玻璃动画：
+   6 层全屏 blur(1→36px)+高度 0.6s 动画同时跑，移动端 GPU 每帧重采样会掉帧（"抽一下"）。
+   渐变效果保留（打开时 blur(36px) 静态生效），仅去掉 transition 动画。
+   用输入设备判定而非视口宽度：桌面窗口缩窄不受影响，iPad/折叠屏触摸设备同样命中。
+   指针设备（鼠标/触控板，hover:hover）不受影响，保持完整动画 */
+@media (hover: none) and (pointer: coarse) {
+  .nav-mask > div {
+    transition: none !important;
+  }
+}
+/* ================= Twikoo 评论区（Waline 风格皮肤，适配 Twikoo 2.0.12 DOM）=================
+   2026-10 重写：Twikoo 2.0 换掉了整套内部类名（element-ui 的 .el-* → tk- 前缀 BEM：
+   .tk-input/.tk-button/.tk-main/...），1.7.22 时代的美化全部失配，外观塌成 2.0 默认样式。
+   本块按 Waline 官方样式（@waline/client@3.16.0 的 waline.css）逐条映射到 2.0.12 真实 DOM：
+   · 白色面板 + 细边框 + 虚线分隔 —— Waline 不用卡片阴影（--waline-box-shadow: none）
+   · 圆形头像：主楼 3.25rem / 嵌套与回复框 2.25rem（--waline-avatar-size 体系，≤720px 收小）
+   · 提交面板：meta 行在顶部 + 2px 虚线分隔 + 无边框编辑器（focus 变浅灰底）
+   · 按钮 = .wl-btn（8px 圆角幽灵钮）/ .primary（强调色实心，禁用变灰）
+   · 嵌套回复 = .wl-quote（虚线左边界）；评论之间 = 1px 虚线分隔（最后一条不加）
+   配色（用户已确认）：不用 Waline 原版绿 #27ae60，全部接 Cupertino 主题变量 —— 结构同 Waline、
+   颜色随博客（强调色 #0071e3 系），亮/暗/跟随系统自动，零 JS。
+   用户已确认的偏离：提交框保留访客头像（Waline 原版没有）；隐藏 2.0 新增的「搜索评论」行
+   （Waline 没有搜索；要恢复删掉 .tk-comments-search 那条 display:none 即可）。
+   ⚠️ Twikoo 的样式是运行时才注入 <head>、排在本文件之后 —— 覆盖规则的优先级必须严格高于
+      Twikoo 的 .twikoo .xxx（0,2,0），所以一律 .twikoo-wrap 前缀 + 至少 3 个类；只有头像
+      尺寸对不过优先级（它有 0,5,0 的复合选择器），用 !important 压（仅 2 条，见下）。
+   ⚠️ token 必须定义在 body 上（不能放 :root）——主题的 --color-* 定义在 body[data-color-scheme]，
+      放 :root 的 var() 链解析不到。全部 token 引用主题变量 → 暗色自动翻转，无需重复声明。 */
+body {
+  /* Waline token → 主题变量映射（--wl-* 对应 waline.css 的 --waline-*） */
+  --wl-theme-color: var(--color-background-accent);        /* Waline 绿 → 博客强调色（填充用） */
+  --wl-active-color: var(--color-background-accent-hover);
+  --wl-link-color: var(--color-text-accent);               /* 文字用强调色：暗色自动变亮蓝 #69b9ff */
+  --wl-color: var(--color-text-primary);                   /* #444 → #333 / 暗 #ddd */
+  --wl-dark-grey: var(--color-text-secondary);
+  --wl-light-grey: var(--color-text-tertiary);             /* #999 */
+  --wl-bg: var(--color-background-secondary);              /* 面板底：白 / 暗 #181818 */
+  --wl-bg-light: var(--color-background-secondary-hover);  /* #f8f8f8 → #f7f7f7 / #202020 */
+  --wl-bg-hover: var(--color-background-secondary-hover);
+  --wl-info-color: var(--color-text-tertiary);
+  /* Waline 的 #ddd 边框：32% 灰半透明 —— 亮色≈#d6d6d6、暗色≈#393939，两态都可见 */
+  --wl-border-color: color-mix(in oklab, var(--color-text-tertiary) 32%, transparent);
+  /* 头像尺寸体系（!important 压过 Twikoo 写死的 2.5rem/1.6rem） */
+  --wl-avatar-size: 3.25rem;
+  --wl-avatar-m-size: 2.25rem;
+}
+@media (max-width: 720px) {
+  body { --wl-avatar-size: var(--wl-avatar-m-size); }   /* Waline ≤720px 用小头像 */
+}
+
+.twikoo-wrap {
+  color: var(--wl-color);
+  line-height: 1.75;   /* Waline 全局行高 */
+}
+
+/* ---------- 提交面板（= Waline .wl-panel：白底 + 细边框 + .75em 圆角，无阴影）---------- */
+.twikoo-wrap .tk-comments .tk-submit {
+  background: var(--wl-bg);
+  border: 1px solid var(--wl-border-color);
+  border-radius: 0.75em;
+  padding: 0.75em 1em 1em;
+  margin: 1.5em 0;
+  box-shadow: none;
+}
+/* 嵌套回复框（点「回复」后出现的面板）：小一号 */
+.twikoo-wrap .tk-comment .tk-submit {
+  padding: 0.5em 0.75em;
+  margin: 0.75em 0 0;
+}
+/* 提交框头像（用户要求保留；圆形 + Waline 尺寸） */
+.twikoo-wrap .tk-avatar.tk-avatar {
+  width: var(--wl-avatar-size) !important;
+  height: var(--wl-avatar-size) !important;
+  border-radius: 50% !important;
+  margin-right: 0.75em;
+  background: var(--wl-bg-light);
+}
+.twikoo-wrap .tk-replies .tk-avatar.tk-avatar,
+.twikoo-wrap .tk-comment .tk-submit .tk-avatar.tk-avatar {
+  width: var(--wl-avatar-m-size) !important;
+  height: var(--wl-avatar-m-size) !important;
+}
+.twikoo-wrap .tk-avatar .tk-avatar-img {
+  width: 100%;
+  height: 100% !important;
+  line-height: normal;
+}
+
+/* ---------- meta 行（= Waline .wl-header：标签 + 透明输入框，底部 2px 虚线）---------- */
+.twikoo-wrap .tk-submit .tk-meta-input {
+  display: flex;
+  padding: 0 0.25em;
+  border-bottom: 2px dashed var(--wl-border-color);
+  margin-bottom: 0;
+}
+.twikoo-wrap .tk-submit .tk-meta-input .tk-input {
+  background: none;
+  border: 0;
+  border-radius: 0;
+}
+.twikoo-wrap .tk-submit .tk-meta-input .tk-input-group__prepend {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  height: auto;
+  min-width: 2.5em;
+  justify-content: center;
+  padding: 0.75em 0.5em 0.75em 0;
+  color: var(--wl-color);
+  font-size: 0.75em;
+  line-height: 1.5;
+}
+.twikoo-wrap .tk-submit .tk-meta-input .tk-input__inner {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  height: auto;
+  padding: 0.5em 0.5em 0.5em 0;
+  font-size: 0.75em;
+  line-height: 1.75;
+  transition: all 0.25s ease;
+}
+.twikoo-wrap .tk-submit .tk-meta-input .tk-input__inner:focus {
+  background: var(--wl-bg-light);
+  border: 0;
+}
+/* Twikoo 在 ≤767px 把 meta 行竖排 —— 竖排时改用 Waline 的逐项虚线分隔 */
+@media screen and (max-width: 767px) {
+  .twikoo-wrap .tk-submit .tk-meta-input { flex-direction: column; border-bottom: 0; }
+  .twikoo-wrap .tk-submit .tk-meta-input .tk-input { width: auto; }
+  .twikoo-wrap .tk-submit .tk-meta-input .tk-input:not(:last-child) {
+    border-bottom: 2px dashed var(--wl-border-color);
+  }
+}
+
+/* ---------- 编辑器（= Waline .wl-editor：无边框透明，focus 变浅灰底）---------- */
+.twikoo-wrap .tk-submit .tk-textarea .tk-input__inner {
+  background: transparent;
+  border: 0;
+  border-radius: 0.5em;
+  height: auto;
+  min-height: 8.75em;
+  margin: 0.75em 0 0.25em;
+  padding: 0.75em 0.5em;
+  font-size: 0.875em;
+  line-height: 1.75;
+  resize: vertical;
+  transition: all 0.25s ease;
+}
+.twikoo-wrap .tk-submit .tk-textarea .tk-input__inner:focus {
+  background: var(--wl-bg-light);
+  border: 0;
+}
+.twikoo-wrap .tk-submit .tk-textarea .tk-input__count {
+  color: var(--wl-info-color);
+  font-size: 0.75em;
+}
+
+/* ---------- 工具行与按钮（= Waline .wl-footer / .wl-btn）---------- */
+.twikoo-wrap .tk-submit .tk-row.actions { margin: 0.5em 0 0 4rem; }  /* 3.25rem 头像 + .75em 间距 */
+.twikoo-wrap .tk-comment .tk-submit .tk-row.actions { margin-left: 3rem; }
+@media (max-width: 720px) {
+  .twikoo-wrap .tk-submit .tk-row.actions { margin-left: 3rem; }
+}
+.twikoo-wrap .tk-submit .tk-submit-action-icon { color: var(--wl-color); }
+.twikoo-wrap .tk-submit .tk-submit-action-icon:hover { color: var(--wl-link-color); opacity: 1; }
+.twikoo-wrap .tk-submit .tk-submit-action-icon.__markdown { color: var(--wl-color); }
+.twikoo-wrap .tk-submit .tk-submit-action-icon.__markdown:hover { color: var(--wl-link-color); }
+.twikoo-wrap .tk-row.actions .tk-button:not(.tk-button--primary) {
+  min-width: 2.5em;
+  padding: 0.5em 1em;
+  border: 1px solid var(--wl-border-color);
+  border-radius: 0.5em;
+  background: transparent;
+  color: var(--wl-color);
+  font-weight: 400;
+  font-size: 0.75em;
+  line-height: 1.5;
+  transition: all 0.4s;
+}
+.twikoo-wrap .tk-row.actions .tk-button:not(.tk-button--primary):not(.is-disabled):hover,
+.twikoo-wrap .tk-row.actions .tk-button:not(.tk-button--primary):not(.is-disabled):focus {
+  border-color: var(--wl-link-color);
+  background: transparent;
+  color: var(--wl-link-color);
+}
+/* primary 实心按钮：作用域全评论区（发送/搜索/…），双类提特异度压过 Twikoo 的 .twikoo .tk-button--primary */
+.twikoo-wrap .tk-button--primary.tk-button--primary {
+  border-color: var(--wl-theme-color);
+  background: var(--wl-theme-color);
+  color: var(--color-background-accent-contrast);
+}
+.twikoo-wrap .tk-button--primary.tk-button--primary:not(.is-disabled):hover,
+.twikoo-wrap .tk-button--primary.tk-button--primary:not(.is-disabled):focus {
+  border-color: var(--wl-active-color);
+  background: var(--wl-active-color);
+  color: var(--color-background-accent-contrast);
+}
+.twikoo-wrap .tk-button--primary.tk-button--primary:not(.is-disabled):active {
+  border-color: var(--color-background-accent-active);
+  background: var(--color-background-accent-active);
+  color: var(--color-background-accent-contrast);
+}
+.twikoo-wrap .tk-button--primary.tk-button--primary.is-disabled {
+  opacity: 1;
+  border-color: var(--wl-border-color);
+  background: var(--wl-bg-light);
+  color: var(--wl-light-grey);
+}
+
+/* ---------- 预览容器（= Waline .wl-preview：无框，虚线隔开）---------- */
+.twikoo-wrap .tk-comments .tk-preview-container {
+  border: 0;
+  border-top: 2px dashed var(--wl-border-color);
+  border-radius: 0;
+  margin-left: 0;
+  padding: 0.75em 0.5em 0.25em;
+  background: transparent;
+}
+
+/* ---------- 评论区头部：排序 / 搜索 / 设置图标 ---------- */
+.twikoo-wrap .tk-comments .tk-sort-item {
+  color: var(--wl-light-grey);
+  font-size: 0.75em;
+}
+.twikoo-wrap .tk-comments .tk-sort-item.__active,
+.twikoo-wrap .tk-comments .tk-sort-item:focus {
+  color: var(--wl-link-color);
+}
+.twikoo-wrap .tk-comments .tk-icon.__comments { color: var(--wl-light-grey); }
+.twikoo-wrap .tk-comments .tk-icon.__comments:hover { color: var(--wl-link-color); }
+.twikoo-wrap .tk-comments .tk-icon.__comments.__active {
+  color: var(--color-background-accent-contrast);
+  background: var(--wl-theme-color);
+  box-shadow: 0 0 0 0.2rem var(--wl-theme-color);
+}
+/* 「搜索评论」行是 Twikoo 2.0 新增的，Waline 没有搜索 —— 整行隐藏（要恢复删掉这条即可） */
+.twikoo-wrap .tk-comments-search { display: none; }
+
+/* ---------- 评论列表（= Waline .wl-card-item/.wl-card：扁平 + 虚线分隔，不是卡片）---------- */
+.twikoo-wrap .tk-comments-container > .tk-comment {
+  padding: 0.5em;
+  margin-top: 0;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+.twikoo-wrap .tk-comments-container > .tk-comment > .tk-main {
+  border-bottom: 1px dashed var(--wl-border-color);
+  padding-top: 0.25em;
+  padding-bottom: 0.75em;
+}
+.twikoo-wrap .tk-comments-container > .tk-comment:last-child > .tk-main { border-bottom: 0; }
+
+/* 昵称 / 时间 / 徽标（= .wl-nick/.wl-time/.wl-badge） */
+.twikoo-wrap .tk-comment .tk-meta .tk-nick {
+  color: var(--wl-color);
+  font-size: 0.875em;
+  font-weight: 700;
+}
+.twikoo-wrap .tk-comment a.tk-nick-link:hover { color: var(--wl-link-color); }
+.twikoo-wrap .tk-comment .tk-meta .tk-time {
+  color: var(--wl-light-grey);
+  font-size: 0.75em;
+}
+.twikoo-wrap .tk-comment .tk-tag {
+  background: transparent;
+  border-radius: 4px;
+  padding: 0 0.3em;
+  font-size: 0.75em;
+}
+.twikoo-wrap .tk-comment [class*='tk-tag-'] {
+  background: transparent;
+  border-color: currentColor;
+}
+
+/* 操作按钮（赞/踩/回复 = .wl-reply/.wl-like：灰 → 强调色 hover） */
+.twikoo-wrap .tk-comment .tk-action .tk-action-link { color: var(--wl-color); }
+.twikoo-wrap .tk-comment .tk-action .tk-action-link:hover { color: var(--wl-link-color); }
+.twikoo-wrap .tk-comment .tk-action .tk-action-icon { color: inherit; }
+.twikoo-wrap .tk-comment .tk-action .tk-action-count {
+  color: var(--wl-light-grey);
+  font-size: 0.75em;
+  height: auto;
+  line-height: inherit;
+}
+
+/* 正文（= .wl-content：0.875em / 行高 2） */
+.twikoo-wrap .tk-comment .tk-content {
+  font-size: 0.875em;
+  line-height: 2;
+  margin-top: 0.625em;
+  color: var(--wl-color);
+}
+.twikoo-wrap .tk-content p { margin: 0.25em 0; }
+.twikoo-wrap .tk-content a { color: var(--wl-link-color); overflow-wrap: anywhere; }
+.twikoo-wrap .tk-content a:hover { color: var(--wl-active-color); }
+.twikoo-wrap .tk-content blockquote {
+  margin: 0.5em 0;
+  padding: 0.25em 0 0.25em 1em;
+  border-inline-start: 4px solid var(--wl-border-color);
+  color: var(--wl-dark-grey);
+}
+.twikoo-wrap .tk-content code {
+  padding: 0.2em 0.4em;
+  border-radius: 3px;
+  background: var(--wl-bg-light);
+  font-size: 85%;
+}
+.twikoo-wrap .tk-content pre {
+  padding: 10px;
+  border-radius: 6px;
+  background: #282c34;
+}
+
+/* 设备 / 浏览器 / 地区（= .wl-meta 小圆角灰片，无边框无阴影） */
+.twikoo-wrap .tk-comment .tk-extras {
+  color: var(--wl-info-color);
+  font-size: 0.75em;
+}
+.twikoo-wrap .tk-comment .tk-extra {
+  margin-top: 0.5em;
+  margin-right: 0.5em;
+  padding: 2px 6px;
+  border-radius: 0.25em;
+  background: var(--wl-bg-light);
+  color: var(--wl-info-color);
+}
+
+/* 嵌套回复（= .wl-quote：虚线左边界） */
+.twikoo-wrap .tk-comment .tk-replies {
+  margin-top: 0.5em;
+  padding-inline-start: 0.75em;
+  border-inline-start: 1px dashed var(--wl-border-color);
+}
+
+/* 展开 / 加载更多（= Waline 居中幽灵按钮，不再是通栏色条） */
+.twikoo-wrap .tk-comments .tk-expand {
+  display: block;
+  width: auto;
+  margin: 1em auto;
+  padding: 0.5em 1em;
+  border: 1px solid var(--wl-border-color);
+  border-radius: 0.5em;
+  background: transparent;
+  color: var(--wl-color);
+  font-size: 0.75em;
+  line-height: 1.5;
+  transition: all 0.4s;
+}
+.twikoo-wrap .tk-comments .tk-expand:hover {
+  border-color: var(--wl-link-color);
+  background: transparent;
+  color: var(--wl-link-color);
+}
+.twikoo-wrap .tk-comments .tk-expand:active { background: var(--wl-bg-light); }
+
+/* 分页 / 空状态 / 页脚 */
+.twikoo-wrap .tk-pagination .tk-pagination-pager { color: var(--wl-color); }
+.twikoo-wrap .tk-pagination .tk-pagination-pager.__current {
+  border-radius: 0.25em;
+  background: var(--wl-theme-color);
+  color: var(--color-background-accent-contrast);
+}
+.twikoo-wrap .tk-comments .tk-comments-no {
+  padding: 1.25em 0;
+  color: var(--wl-light-grey);
+}
+.twikoo-wrap div.tk-footer { color: var(--wl-light-grey); }
+.twikoo-wrap .tk-footer a { color: var(--wl-light-grey); }
+.twikoo-wrap .tk-footer a:hover { color: var(--wl-link-color); }
+
+/* ---------- 评论里的图片不要撑破布局 ---------- */
+.twikoo-wrap .tk-content img { max-width: 100%; height: auto; }
+
+/* ---------- 窄屏收敛：≤570px 隐藏设备信息，≤420px 隐藏预览按钮 ---------- */
+@media screen and (max-width: 570px) { .twikoo-wrap .tk-extras { display: none; } }
+@media screen and (max-width: 420px) { .twikoo-wrap .tk-row.actions button.tk-preview { display: none; } }
+
+/* ---------- 表情弹层（= Waline .wl-emoji-popup：面板同色 + 6px 圆角）---------- */
+.twikoo-wrap .OwO .OwO-body {
+  color: var(--wl-color);
+  background-color: var(--wl-bg);
+  border: 1px solid var(--wl-border-color);
+  border-radius: 0.375em;
+}
+.twikoo-wrap .OwO .OwO-items .OwO-item:hover {
+  background-color: var(--wl-bg-hover);
+  box-shadow: none;
+}
+.twikoo-wrap .tk-lightbox-image {
+  background: var(--wl-bg-light);
+}
+
+/* 10. 与上下篇区域拉开距离 + 区块标题
+   实测：.post-prev-next 的 margin 全是 0，所以之前评论区是贴着它站的（间距 0px）。
+   补 64px —— 与主题里「关于这篇文章 → 上下篇」的 64px 节奏一致（相邻 margin 会折叠，最终就是 64px）。
+   标题排版对齐主题 .about h2：24px / 700 / 下边距 16px。 */
+.comments-section { margin-top: 64px; }
+.comments-heading {
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0 0 16px;
+}
+
+/* 11. 超椭圆圆角（跟随主题 squircle 开关）
+   主题的 corner-squircle mixin 只挂在自己组件上；这里只复刻 corner-shape 部分。
+   （皮肤的全部圆角都是 em 字面量，不再依赖 --radius-* token，所以不用再放大 token。
+   注意 corner-shape 不继承，必须逐个元素给 —— 用通配最省，且它只影响本来就有 border-radius 的元素。） */
+@supports (corner-shape: squircle) {
+  @container document-body style(--config-corner-squircle: true) {
+    .twikoo-wrap,
+    .twikoo-wrap * {
+      corner-shape: squircle;
+    }
+  }
+}
+/* 12. 人机验证（Turnstile）摆位修正
+   Twikoo 默认把它锚在工具行上、absolute 到下方 75px（.tk-turnstile-container
+   { position: absolute; right: 0; bottom: -75px }），实测其底边正好落进下面
+   「N 条评论」那一行里（overlapTitle: true），卡片化之后更是直接挂到卡片外面。
+   改成：工具行允许换行，验证码独占一行并右对齐 —— 于是它落在卡片内部，不压任何东西。
+   （不用验证码时 v-show 会写内联 display:none，内联样式优先级高于这里的 display:flex，不会留空行） */
+.twikoo-wrap .tk-submit .tk-row.actions { flex-wrap: wrap; }
+.twikoo-wrap .tk-turnstile-container {
+  position: static;
+  right: auto;
+  bottom: auto;
+  flex: 0 0 100%;
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 12px;
+}
+.twikoo-wrap .tk-turnstile { align-items: flex-end; }
+
+/* ================= 代码块「复制」按钮（多行块专属）=================
+   按钮由 body.ending 的脚本按需插入 figure.highlight 内部（不写在 HTML/CSS 里，
+   所以代码块本身零改动、升级主题也不丢）。
+   定位说明：figure.highlight 有 overflow-x:auto（横向滚动容器），
+   所以按钮必须 (1) 放在容器内部、(2) 用 top/right 定位 —— 用 bottom 的话，
+   块比视口高时会被推到底部之外，横向滚动时也会跟着漂。
+   左内边距 104px：给按钮让位，同时让代码跟上方正文左对齐（主题原本就是这个值）。 */
+#main-content .content figure.highlight {
+  position: relative;
+  /* ★ 必须显式接管横向滚动：实测长单行代码下 figure.highlight 的 overflow-x
+     计算值是 visible（不是主题 post.scss 里写的 auto），于是内容直接溢出、
+     压到右上角按钮下面。显式写 auto 后长行在块内滚动，不再压按钮。 */
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+/* 左右内边距：左边 16px（行号后面留一点点呼吸）、右边 64px 给复制按钮让位 ——
+   这样横向滚到底时，代码末字符停在按钮左侧，不会钻到按钮下面。
+   （原值 104px 是早期误判：以为"正文对齐值"是 104px，实际正文只有 16px 内边距，
+    于是行号后面凭空多出一大块空白，还把内容顶出容器、平白触发横向滚动条。） */
+#main-content .content figure.highlight td.code {
+  padding-left: 16px;
+  padding-right: 64px;
+}
+
+/* ===== 正文横向滚动条统一皮肤：细胶囊 + 内缩 + 悬停变粗 =====
+   正文里所有会横向滚动的容器共用这一套（2026-12 全站扫过，只有下面四类）：
+   - table    → markdown 宽表格，以及代码块里真正滚动的那张 <table>
+   - pre      → 没有行号的代码块
+   - p        → KaTeX 数学展示块（主题给 p:has(mjx-container[display]) 设了 overflow-x:auto）
+   - .carousel→ 主题自带的轮播组件
+   ⚠️ 代码块滚动的不是 figure.highlight 本身：主题 post.scss 给
+   `#content table { max-width: 800px; overflow-x: auto }`，行号列靠
+   `.gutter { position: sticky; left: 0 }` 吸在左边，于是 figure 的
+   scrollWidth 永远 == clientWidth —— 挂在 figure 上的::-webkit-scrollbar 一条都不生效
+   （2026-12 实测：table 的 ::-webkit-scrollbar 是 auto / 透明，页面里一直是浏览器
+   默认的 15px 粗灰条 + 两端小箭头）。所以只管 table 这一层。
+   两条硬规则：
+   1) 只用 ::-webkit-scrollbar 伪元素，不要同时写 scrollbar-width/scrollbar-color ——
+      标准属性一旦生效，Chromium 会无视伪元素、改用带小箭头按钮的系统细滚动条；
+   2) 必须显式声明 color-scheme，让滚动条配色跟随「页面主题」而不是「系统主题」。
+      写在 .content 上靠继承覆盖上面四类容器（color-scheme 可继承）。 */
+#main-content .content {
+  color-scheme: light;
+}
+body[data-color-scheme='dark'] #main-content .content {
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  body[data-color-scheme='auto'] #main-content .content {
+    color-scheme: dark;
+  }
+}
+#main-content .content :is(table, pre, p, .carousel)::-webkit-scrollbar {
+  height: 10px;
+  background: transparent;
+}
+#main-content .content :is(table, pre, p, .carousel)::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+#main-content .content :is(table, pre, p, .carousel)::-webkit-scrollbar-track {
+  /* 轨道留空（透明）：滑块像浮在底色上的一条细胶囊。
+     伪元素接管之后轨道画的就是我们自己给的颜色，不像 overlay 滚动条那样
+     按系统主题自己铺深色底，所以这里敢用 transparent。 */
+  background: transparent;
+  border-radius: 999px;
+}
+#main-content .content :is(table, pre, p, .carousel)::-webkit-scrollbar-thumb {
+  /* 2px 透明边框 + padding-box 裁切 = 视觉上 6px 的细胶囊，上下各留 2px；
+     border-radius 写 999px，裁切后仍是正圆头。 */
+  border: 2px solid transparent;
+  background-color: color-mix(in oklab, var(--color-text-primary) 26%, transparent);
+  background-clip: padding-box;
+  border-radius: 999px;
+}
+#main-content .content :is(table, pre, p, .carousel)::-webkit-scrollbar-thumb:hover {
+  /* 悬停/拖拽时把透明边框收到 1px（视觉 8px）+ 加深：像滑块「浮起来」 */
+  border-width: 1px;
+  background-color: color-mix(in oklab, var(--color-text-primary) 40%, transparent);
+  background-clip: padding-box;
+}
+#main-content .content :is(table, pre, p, .carousel)::-webkit-scrollbar-thumb:active {
+  border-width: 1px;
+  background-color: color-mix(in oklab, var(--color-text-primary) 58%, transparent);
+  background-clip: padding-box;
+}
+
+#main-content .content .code-copy {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  /* ★ 不能用 gap：label 是用 max-width:0 折叠的（保留过渡链路），
+     它仍然是 flex item，gap 会照常占位 → 空态下图标右侧多出 5px，
+     按钮变成长方形且图标偏左不居中。改用 label 的 margin-left 过渡，折叠时归零。 */
+  gap: 0;
+  height: 30px;
+  /* 空态要真正的正方形：图标 14 + 左右各 7 + 边框 2 = 30×30。
+     （原来写 0 10px → 36×30，是横向长方形，跟注释里「空态即正方形」自相矛盾。） */
+  padding: 0 7px;
+  border: 1px solid color-mix(in oklab, var(--color-text-primary) 14%, transparent);
+  border-radius: 8px;
+  background-color: var(--color-background-secondary);
+  color: var(--color-text-secondary);
+  font-family: var(--font-sans-serif);
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none;
+  /* 显隐动效：淡入 + 轻微上浮 + 缩放归位（Apple 的「浮现」手感） */
+  opacity: 0;
+  transform: translateY(-3px) scale(0.94);
+  transition:
+    opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
+    color 0.2s ease,
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+#main-content .content figure.highlight:hover .code-copy,
+#main-content .content .code-copy:focus-visible,
+#main-content .content .code-copy.is-copied {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+/* 键盘聚焦时给一条明确描边（可访问性） */
+#main-content .content .code-copy:focus-visible {
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-text-accent) 28%, transparent);
+}
+
+#main-content .content .code-copy:hover {
+  color: var(--color-text-primary);
+  border-color: color-mix(in oklab, var(--color-text-primary) 28%, transparent);
+  background-color: var(--color-background-secondary-hover, var(--color-background-secondary));
+  outline: none;
+}
+#main-content .content .code-copy:active { transform: scale(0.95); }
+
+/* ---- 复制成功：图标对调动画 + 勾选回弹 + 文案滑入 ---- */
+#main-content .content .code-copy .code-copy__icon {
+  position: relative;
+  display: inline-flex;
+  width: 14px;
+  height: 14px;
+  align-items: center;
+  justify-content: center;
+}
+#main-content .content .code-copy .bi {
+  font-size: 14px;
+  line-height: 1;
+  transition: opacity 0.2s ease, transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+/* 默认：剪贴板可见，对勾缩到看不见 */
+#main-content .content .code-copy .bi-check2 {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0.4) rotate(-14deg);
+}
+#main-content .content .code-copy.is-copied .bi-copy {
+  opacity: 0;
+  transform: scale(0.55) translateY(3px);
+}
+#main-content .content .code-copy.is-copied .bi-check2 {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+#main-content .content .code-copy.is-copied {
+  color: var(--color-text-accent);
+  border-color: color-mix(in oklab, var(--color-text-accent) 42%, transparent);
+  background-color: color-mix(in oklab, var(--color-text-accent) 9%, var(--color-background-secondary));
+  animation: cc-pop 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+/* 一次极轻的回弹，提示「已生效」，不喧哗 */
+@keyframes cc-pop {
+  0% { transform: scale(1); }
+  38% { transform: scale(1.075); }
+  100% { transform: scale(1); }
+}
+
+/* 「Copied」文案：滑入 + 淡入，宽度自然撑开（不用 display 切换，否则没法过渡）。
+   margin-left 与 max-width 同步过渡：折叠时两者都归零 → 空态是正圆角方块、图标居中；
+   展开时才有 5px 间距。 */
+#main-content .content .code-copy .code-copy__label {
+  max-width: 0;
+  margin-left: 0;
+  opacity: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  transform: translateX(-4px);
+  transition:
+    max-width 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    margin-left 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.22s ease,
+    transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+#main-content .content .code-copy.is-copied .code-copy__label,
+#main-content .content .code-copy.is-failed .code-copy__label {
+  max-width: 72px;
+  margin-left: 5px;
+  opacity: 1;
+  transform: translateX(0);
+}
+/* 失败态：红色描边，其余动效同上 */
+#main-content .content .code-copy.is-failed {
+  color: #e5484d;
+  border-color: color-mix(in oklab, #e5484d 45%, transparent);
+}
+/* 触屏没有 hover：常显按钮，否则点不到。
+   ★ 必须同时把 transform 归位 —— 默认态是 translateY(-3px) scale(0.94)，
+   只改 opacity 会让按钮一直停在偏移+缩小的状态。 */
+@media (hover: none) {
+  #main-content .content .code-copy {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+/* 窄屏藏文案只留图标，避免盖住代码。
+   用 max-width:0 而不是 display:none —— 保留过渡链路，
+   否则宽屏↔窄屏切换、以及「Copied」那一下会被硬切掉。
+   ★ margin-left 必须一起归零：max-width 只是把 label 压扁到 0 宽，
+     5px 的 margin-left 仍占位 → 按下复制那一刻按钮会先横向拉长 5px 再缩回。 */
+@media (max-width: 640px) {
+  #main-content .content figure.highlight td.code { padding-left: 16px; padding-right: 48px; }
+  #main-content .content .code-copy .code-copy__label,
+  #main-content .content .code-copy.is-copied .code-copy__label,
+  #main-content .content .code-copy.is-failed .code-copy__label {
+    max-width: 0;
+    margin-left: 0;
+  }
+}
+/* 打印时按钮无意义 */
+@media print {
+  #main-content .content .code-copy { display: none !important; }
+}
+/* 系统开了「减弱动态效果」：只保留透明度/颜色变化，去掉位移、缩放与回弹 */
+@media (prefers-reduced-motion: reduce) {
+  #main-content .content .code-copy,
+  #main-content .content .code-copy .bi,
+  #main-content .content .code-copy .code-copy__label {
+    transition: opacity 0.15s ease, color 0.15s ease, border-color 0.15s ease,
+      max-width 0.2s ease, margin-left 0.2s ease;
+  }
+  #main-content .content .code-copy { transform: none; }
+  #main-content .content figure.highlight:hover .code-copy,
+  #main-content .content .code-copy:focus-visible,
+  #main-content .content .code-copy.is-copied { transform: none; }
+  #main-content .content .code-copy:active { transform: none; }
+  #main-content .content .code-copy.is-copied { animation: none; }
+  #main-content .content .code-copy .bi-copy,
+  #main-content .content .code-copy .bi-check2 {
+    transition: opacity 0.15s ease;
+    transform: none;
+  }
+  #main-content .content .code-copy .bi-check2 { opacity: 0; }
+  #main-content .content .code-copy.is-copied .bi-copy { opacity: 0; transform: none; }
+  #main-content .content .code-copy.is-copied .bi-check2 { opacity: 1; transform: none; }
+  #main-content .content .code-copy .code-copy__label { transform: none; }
+  #main-content .content .code-copy.is-copied .code-copy__label,
+  #main-content .content .code-copy.is-failed .code-copy__label { transform: none; }
+}
+
+/* ================= Fancybox 灯箱（正文图片放大/切换，v6.1.15）=================
+   灯箱本身用深色视觉（看图的通用做法），这里只把「品牌色」和「毛玻璃」接到主题变量上，
+   主题变量定义在 body[data-color-scheme] 上，所以亮/暗/跟随系统三种状态自动全对，零 JS。
+   变量默认值见 fancybox.css 的 .fancybox__container 块，这里只覆盖需要改的。 */
+.fancybox__container {
+  --f-progressbar-color: var(--color-background-accent);
+  --f-spinner-color-2: var(--color-background-accent);
+  --f-button-bg: rgba(54, 54, 54, 0.55);
+  --f-arrow-bg: rgba(54, 54, 54, 0.5);
+  --f-thumb-border-radius: var(--radius-small);
+  overscroll-behavior: contain;   /* 灯箱内滚轮不再带着页面滚 */
+  animation: none;                /* 避免与主题 Lenis 平滑滚动打架 */
+}
+.f-button { backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+.fancybox__container .f-caption {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  text-align: center;
+  padding: 12px 16px;
+}
+.fancybox__thumbs { padding-bottom: 10px; }
+/* 正文图片可点提示 */
+#main-content .content img[data-lb-index] { cursor: zoom-in; }
+#main-content .content a:has(img[data-lb-index]) { border-bottom: 0; }
+
+/* ================= 文章摘要（front-matter 的 description，v2026-10-08）=================
+   由 scripts/post-summary.js 注入：只有站长在 front-matter 写了 description（或手写 excerpt）才出现，
+   没写的文章页面上一个字符都不多。元素是带 post-summary 类的段落，插在文章大标题之后。
+
+   设计语言 = Cupertino / Apple：
+     ① 纯白超椭圆卡片 —— 元素上直接挂主题自带的 .corner-squircle 工具类（见 post-summary.js），
+        跟随主题 squircle 开关，不在这里手工复刻 token；**不用渐变**，就是一块干净的白
+     ② 发丝描边（--color-border-primary 就是 #88888822，天然 hairline）+ 顶部一道内高光
+     ③ 小标签「图标 + 摘要」：13px / 600 / 加字距，用压暗一档的次要色，和正文拉开层次
+     ④ 正文 17px / 1.7 行高 / 主色，字距微收（0.01em），中文正文更紧凑耐读
+   全部走主题变量 → 亮/暗/跟随系统自动全对；零 JS、零外部依赖、零动画（不与主题
+   scroll-reveal / Lenis 抢帧）。
+
+   ⚠️ 选择器必须写到 #main-content > * > .meta > .post-summary 这一级：
+      主题 post.scss 的 `#main-content > * > .meta > *`（特异度 1,2,0）会给 .meta 的每个子元素
+      强制 max-width:800px + padding:0 16px，用 `.post .meta .post-summary`（0,3,0）压不过它，
+      会出现"我的 padding/宽度根本不生效"的假象。这里用同等特异度 + 类名接在后面取胜。 */
+#main-content > * > .meta > .post-summary {
+  /* 上 36px / 下 24px。标题 48px，原先上面只留 20px，大字下面贴着卡片显得憋。
+     而且中文有字形下沉，20px 的 box 间距光学上只剩十几 px，所以按标题字号的 0.75 倍给到 36px。
+     下边距是必要的——卡片紧接着就是主题的目录 aside，
+     不留就会被目录顶住（实测 0px 贴死）。 */
+  margin: 36px auto 24px;
+  /* 留白比第一版大一圈（16 → 20/18）：用户反馈"内边距偏小、整体显拥挤"。 */
+  padding: 20px 18px;
+  /* ⚠️ 对齐基准 = **目录里的文字**（用户 2026-10-08 当面确认的那条线），不是标题。
+     主题里这两条线本来就差 16px：
+       标题 / 正文 / 目录块      left = 304  （.meta > * 与 aside 都是 max-width:800 + padding:16）
+       目录里的文字 (.toc > p)   left = 320  ← 目录块再 padding 16 之后才是文字
+     所以卡片"外框"要落在 320~1120，也就是宽度写 800px、左右 auto 居中。
+     若写回 calc(800px + 16px * 2) = 832px，卡片会和标题齐平、比目录文字鼓出 16px ——
+     那正是用户否掉的那一版，别改回去。 */
+  width: 800px;
+  max-width: none;
+  box-sizing: border-box;
+  font-size: 17px;
+  line-height: 1.7;
+  letter-spacing: 0.01em;   /* 中文正文微收字距，比默认更紧凑耐读 */
+  color: var(--color-text-primary);
+  border-radius: var(--radius-large);
+  background-color: var(--color-background-secondary);   /* 纯白卡片（暗色下是主题的 #181818），无渐变 */
+  /* 发丝描边 + 顶部一道内高光（Apple 卡片的那道顶边光）；无外阴影，避免"贴纸感" */
+  border: 1px solid var(--color-border-primary);
+  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--color-background-secondary) 60%, transparent);
+  overflow-wrap: anywhere;   /* 摘要里贴长链接也不撑破布局 */
+}
+/* 标签行「图标 + 摘要」：独占一行，13px / 600 / 加字距，与正文拉开层次 */
+#main-content > * > .meta > .post-summary > .post-summary__label {
+  display: flex;
+  align-items: center;   /* 图标与文字用 flex 垂直居中（不用 baseline 对齐，中文基线下沉会偏） */
+  gap: 7px;
+  width: -moz-fit-content;
+  width: fit-content;
+  margin-bottom: 10px;   /* 与正文的呼吸感：8 → 10px */
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  /* 次要色再压暗一档：13px 小字要够清楚（纯次要色 #666 在卡片上是 5.7:1，压暗后 7:1+） */
+  color: color-mix(in oklab, var(--color-text-secondary) 88%, var(--color-text-primary));
+}
+#main-content > * > .meta > .post-summary > .post-summary__label .post-summary__icon {
+  width: 14px;
+  height: 14px;
+  display: block;
+  flex: none;
+  /* 图标压到文字的光学中心线上。center 对齐时，14px 图标 vs 13px 字，
+     字的下缘（含 CJK 的下沉）会让图标看着偏上，这里补 0.5px 微调。 */
+  transform: translateY(0.5px);
+}
+#main-content > * > .meta > .post-summary > .post-summary__body {
+  display: block;
+}
+#main-content > * > .meta > .post-summary a { color: var(--color-text-accent); }
+/* 圆角在窄屏收小：主题 .corner-squircle 给的是 40px（radius-large），
+   桌面 834px 宽的卡片很漂亮，但 360px 宽的竖屏上 40px 圆角会"吃掉"小半个卡片，
+   所以按视口宽度线性收窄（clamp 到 20px）。这一条写在元素作用域里、不是 @container 内，
+   才能覆盖主题那条 `.corner-squircle *` 的 token 重置。 */
+#main-content > * > .meta > .post-summary {
+  /* 圆角收到 32px / 竖屏 22px。主题 .corner-squircle 给的是 40px（radius-large），
+     但卡片只有约 100px 高，40px 圆角视觉上"全圆角化"，用户反馈显得不够精致。
+     写在元素作用域里（不是 @container 内）才能盖过主题那条 `.corner-squircle *` 的 token 重置。 */
+  --radius-large: clamp(22px, 2vw + 8px, 32px);
+}
+/* 竖屏：卡片本体也要从屏幕边缘让开。
+   主题只在 .meta > * 上给了 16px 的 padding（那是透明内边距，卡片的背景/圆角仍然顶到
+   屏幕两侧，看着像"铺满整行"），所以这里把左右外边距也留出来，卡片才是真正"浮"在页面上的。
+   同时收一收圆角/内边距/字号，让卡片在小屏上更紧凑。 */
+@media (max-width: 800px) {
+  #main-content > * > .meta > .post-summary {
+    --radius-large: 22px;
+    /* 竖屏让卡片本体从屏幕两侧缩进来（主题给的 16px 只是透明 padding，
+       卡片背景和圆角仍会顶到屏幕边缘，看着像"铺满整行"）。
+       width 归位成 auto，左右 margin 才有位置生效。 */
+    width: auto;
+    margin-left: 16px;
+    margin-right: 16px;
+    margin-top: 32px;
+    margin-bottom: 20px;
+    padding: 18px 16px;
+    font-size: 16px;
+  }
+  #main-content > * > .meta > .post-summary > .post-summary__label { margin-bottom: 9px; }
+}
+/* 间距钉死：标题→摘要 36px（全部由 .post-summary 的 margin-top 提供）。标题本来有 margin-bottom，
+   会和摘要的上边距折叠成「取较大者」，不清零间距就不可控；所以只在「真的有摘要」的页面
+   (.meta:has(.post-summary)) 上清零，没写 description 的文章一个字节的样式都不受影响。 */
+.post .meta:has(.post-summary) .title { margin-bottom: 0; }
+
+/* ── 文章目录层级缩进（2026-12-25）─────────────────────────────────────────
+   主题 main.js 生成的 TOC 是「平铺」的 <p>，没有嵌套结构，toc_max_depth 只决定收哪些级别的标题，
+   所以二级/三级在目录里长得一模一样、也看不出谁挂在谁下面。
+   body.ending 里的脚本给每个 <p> 回填 data-level（= 目标标题的 H 级别），这里按级别缩进。
+   竖线从 <a> 的 border-left 挪到 <p> 上：子级缩进时那条线才不会跟着缩进跳成台阶。 */
+#main-content .toc > p {
+  border-left: 1px solid var(--color-border-primary);
+  transition: border-color 0.2s;
+}
+#main-content .toc > p > a {
+  border-left: 0;
+  padding-left: 12px;
+}
+#main-content .toc > p:hover { border-color: var(--color-text-secondary-hover); }
+#main-content .toc > p[data-level='3'] > a { padding-left: 26px; }
+#main-content .toc > p[data-level='4'] > a { padding-left: 40px; font-size: 0.94em; }
+#main-content .toc > p[data-level='5'] > a { padding-left: 52px; font-size: 0.9em; }

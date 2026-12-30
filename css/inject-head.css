@@ -873,3 +873,21 @@ body[data-color-scheme='dark'] #main-content .content {
    会和摘要的上边距折叠成「取较大者」，不清零间距就不可控；所以只在「真的有摘要」的页面
    (.meta:has(.post-summary)) 上清零，没写 description 的文章一个字节的样式都不受影响。 */
 .post .meta:has(.post-summary) .title { margin-bottom: 0; }
+
+/* ── 文章目录层级缩进（2026-12-25）─────────────────────────────────────────
+   主题 main.js 生成的 TOC 是「平铺」的 <p>，没有嵌套结构，toc_max_depth 只决定收哪些级别的标题，
+   所以二级/三级在目录里长得一模一样、也看不出谁挂在谁下面。
+   body.ending 里的脚本给每个 <p> 回填 data-level（= 目标标题的 H 级别），这里按级别缩进。
+   竖线从 <a> 的 border-left 挪到 <p> 上：子级缩进时那条线才不会跟着缩进跳成台阶。 */
+#main-content .toc > p {
+  border-left: 1px solid var(--color-border-primary);
+  transition: border-color 0.2s;
+}
+#main-content .toc > p > a {
+  border-left: 0;
+  padding-left: 12px;
+}
+#main-content .toc > p:hover { border-color: var(--color-text-secondary-hover); }
+#main-content .toc > p[data-level='3'] > a { padding-left: 26px; }
+#main-content .toc > p[data-level='4'] > a { padding-left: 40px; font-size: 0.94em; }
+#main-content .toc > p[data-level='5'] > a { padding-left: 52px; font-size: 0.9em; }
