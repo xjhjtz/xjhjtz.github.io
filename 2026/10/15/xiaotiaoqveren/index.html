@@ -2,7 +2,7 @@
 <html lang="zh-CN">
   <head prefix="og: https://ogp.me/ns#">
   <meta charset="utf-8">
-  <link rel="preload" href="/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:'InterVariable';font-style:normal;font-weight:100 900;font-display:swap;src:url('/fonts/InterVariable.woff2') format('woff2'),url('https://cdn.jsdmirror.com/gh/xjhjtz/xjhjtzac-photos-bed@main/InterVariable.woff2') format('woff2'),url('https://raw.githubusercontent.com/xjhjtz/xjhjtzac-photos-bed/main/InterVariable.woff2') format('woff2')}@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url('/fonts/InterVariable.woff2') format('woff2'),url('https://cdn.jsdmirror.com/gh/xjhjtz/xjhjtzac-photos-bed@main/InterVariable.woff2') format('woff2'),url('https://raw.githubusercontent.com/xjhjtz/xjhjtzac-photos-bed/main/InterVariable.woff2') format('woff2')}</style>
+  <link rel="preload" href="https://cdn.jsdmirror.com/gh/xjhjtz/xjhjtzac-photos-bed@main/InterVariable.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:'InterVariable';font-style:normal;font-weight:100 900;font-display:swap;src:url('https://cdn.jsdmirror.com/gh/xjhjtz/xjhjtzac-photos-bed@main/InterVariable.woff2') format('woff2'),url('https://raw.githubusercontent.com/xjhjtz/xjhjtzac-photos-bed/main/InterVariable.woff2') format('woff2'),url('/fonts/InterVariable.woff2') format('woff2')}@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url('https://cdn.jsdmirror.com/gh/xjhjtz/xjhjtzac-photos-bed@main/InterVariable.woff2') format('woff2'),url('https://raw.githubusercontent.com/xjhjtz/xjhjtzac-photos-bed/main/InterVariable.woff2') format('woff2'),url('/fonts/InterVariable.woff2') format('woff2')}</style>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   
@@ -21,7 +21,7 @@
 <meta property="og:site_name" content="Xjhjtzac的Blog">
 <meta property="og:description" content="作者遇到神人手欠同学，拼尽全力无法战胜。">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="https://a1.boltp.com/2026/10/15/6ad0df960fa7f.jpg">
+<meta property="og:image" content="https://cdn.jsdmirror.com/gh/xjhjtz/picgo@master/6ad0df960fa7f.webp">
 <meta property="article:published_time" content="2026-10-14T16:00:00.000Z">
 <meta property="article:modified_time" content="2026-10-15T16:00:00.000Z">
 <meta property="article:author" content="xjhjtzac">
@@ -29,7 +29,7 @@
 <meta property="article:tag" content="school">
 <meta property="article:tag" content="wtf">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://a1.boltp.com/2026/10/15/6ad0df960fa7f.jpg">
+<meta name="twitter:image" content="https://cdn.jsdmirror.com/gh/xjhjtz/picgo@master/6ad0df960fa7f.webp">
 
   <script>window.ThemeCupertino = {}</script>
 
@@ -142,7 +142,22 @@
   
 <script src="/js/head.js"></script>
 
-  <script async src="https://cloud.umami.is/script.js" data-website-id="71fc8321-74fa-474d-beda-1c0be570eec4"></script>
+  <!-- Umami 统计：不直接写 <script src>，改成 load 之后再插。
+     原因：async / defer 脚本都会把 window 的 load 事件往后拖，而 cloud.umami.is 从国内
+     经常连不通（本机实测 21~52s 才失败），页面 load 就一直吊着。延迟注入后统计照收，load 不再等它。 -->
+<script>
+(function () {
+  function umamiLoad() {
+    var s = document.createElement('script');
+    s.src = 'https://cloud.umami.is/script.js';
+    s.async = true;
+    s.setAttribute('data-website-id', '71fc8321-74fa-474d-beda-1c0be570eec4');
+    document.head.appendChild(s);
+  }
+  if (document.readyState === 'complete') umamiLoad();
+  else window.addEventListener('load', function () { setTimeout(umamiLoad, 0); });
+})();
+</script>
 <!-- Fancybox v6.1.15 灯箱（正文图片放大/切换）；锁定版本号，经 JSDMirror 国内加速 -->
 <link rel="stylesheet" href="https://cdn.jsdmirror.com/npm/@fancyapps/ui@6.1.15/dist/fancybox/fancybox.css">
 <script>
@@ -263,7 +278,7 @@
 <article class="post">
   
   <div class="cover">
-    <img src="https://a1.boltp.com/2026/10/15/6ad0df960fa7f.jpg" alt="" class="cover-img" data-pagefind-meta="image[src], image_alt[alt]" />
+    <img src="https://cdn.jsdmirror.com/gh/xjhjtz/picgo@master/6ad0df960fa7f.webp" alt="" class="cover-img" data-pagefind-meta="image[src], image_alt[alt]" />
   </div>
   
   <div class="meta">
@@ -300,7 +315,7 @@
 <p><strong>眼前咣当一黑。</strong></p>
 <p>e14b再次试图扭转局面，用它拙劣的字体在小条上写了一个歪歪扭扭的“100”。</p>
 <p>What→ the↓ hell↑？</p>
-<p><img src="https://a1.boltp.com/2026/10/15/6ad0df68bd367.jpg" alt="何意味"></p>
+<p><img src="https://cdn.jsdmirror.com/gh/xjhjtz/picgo@master/6ad0df68bd367.webp" alt="何意味"></p>
 <div class="text-center">满目疮痍的小条</div>
 
 <h1 id="引发的一些思考"><a href="#引发的一些思考" class="headerlink" title="引发的一些思考"></a>引发的一些思考</h1><p>在这起事件中，我几乎并没有受到什么损失——无非就是张小条嘛。</p>
@@ -712,7 +727,14 @@
     try { sessionStorage.setItem(key, JSON.stringify(v)); } catch (e) {}
   }
   function j(url, hdrs) {
-    return fetch(url, { headers: hdrs || {}, credentials: 'omit' }).then(function (r) {
+    // cloud.umami.is 在国内常连不通（实测 21s 才超时）→ 5s 主动放弃，页脚访客数静默保持隐藏
+    var ctl = (typeof AbortController === 'function') ? new AbortController() : null;
+    var tm = ctl ? setTimeout(function () { ctl.abort(); }, 5000) : null;
+    return fetch(url, {
+      headers: hdrs || {}, credentials: 'omit',
+      signal: ctl ? ctl.signal : undefined
+    }).then(function (r) {
+      if (tm) clearTimeout(tm);
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return r.json();
     });

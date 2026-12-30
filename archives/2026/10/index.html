@@ -2,7 +2,7 @@
 <html lang="zh-CN">
   <head prefix="og: https://ogp.me/ns#">
   <meta charset="utf-8">
-  <link rel="preload" href="/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:'InterVariable';font-style:normal;font-weight:100 900;font-display:swap;src:url('/fonts/InterVariable.woff2') format('woff2'),url('https://cdn.jsdmirror.com/gh/xjhjtz/xjhjtzac-photos-bed@main/InterVariable.woff2') format('woff2'),url('https://raw.githubusercontent.com/xjhjtz/xjhjtzac-photos-bed/main/InterVariable.woff2') format('woff2')}@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url('/fonts/InterVariable.woff2') format('woff2'),url('https://cdn.jsdmirror.com/gh/xjhjtz/xjhjtzac-photos-bed@main/InterVariable.woff2') format('woff2'),url('https://raw.githubusercontent.com/xjhjtz/xjhjtzac-photos-bed/main/InterVariable.woff2') format('woff2')}</style>
+  <link rel="preload" href="https://cdn.jsdmirror.com/gh/xjhjtz/xjhjtzac-photos-bed@main/InterVariable.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:'InterVariable';font-style:normal;font-weight:100 900;font-display:swap;src:url('https://cdn.jsdmirror.com/gh/xjhjtz/xjhjtzac-photos-bed@main/InterVariable.woff2') format('woff2'),url('https://raw.githubusercontent.com/xjhjtz/xjhjtzac-photos-bed/main/InterVariable.woff2') format('woff2'),url('/fonts/InterVariable.woff2') format('woff2')}@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url('https://cdn.jsdmirror.com/gh/xjhjtz/xjhjtzac-photos-bed@main/InterVariable.woff2') format('woff2'),url('https://raw.githubusercontent.com/xjhjtz/xjhjtzac-photos-bed/main/InterVariable.woff2') format('woff2'),url('/fonts/InterVariable.woff2') format('woff2')}</style>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   
@@ -145,7 +145,22 @@
   
 <script src="/js/head.js"></script>
 
-  <script async src="https://cloud.umami.is/script.js" data-website-id="71fc8321-74fa-474d-beda-1c0be570eec4"></script>
+  <!-- Umami 统计：不直接写 <script src>，改成 load 之后再插。
+     原因：async / defer 脚本都会把 window 的 load 事件往后拖，而 cloud.umami.is 从国内
+     经常连不通（本机实测 21~52s 才失败），页面 load 就一直吊着。延迟注入后统计照收，load 不再等它。 -->
+<script>
+(function () {
+  function umamiLoad() {
+    var s = document.createElement('script');
+    s.src = 'https://cloud.umami.is/script.js';
+    s.async = true;
+    s.setAttribute('data-website-id', '71fc8321-74fa-474d-beda-1c0be570eec4');
+    document.head.appendChild(s);
+  }
+  if (document.readyState === 'complete') umamiLoad();
+  else window.addEventListener('load', function () { setTimeout(umamiLoad, 0); });
+})();
+</script>
 <!-- Fancybox v6.1.15 灯箱（正文图片放大/切换）；锁定版本号，经 JSDMirror 国内加速 -->
 <link rel="stylesheet" href="https://cdn.jsdmirror.com/npm/@fancyapps/ui@6.1.15/dist/fancybox/fancybox.css">
 <script>
@@ -284,7 +299,7 @@
     <a href="/2026/10/15/xiaotiaoqveren/">
       
       <div class="cover-img">
-        <img src="https://a1.boltp.com/2026/10/15/6ad0df960fa7f.jpg" alt="">
+        <img src="https://cdn.jsdmirror.com/gh/xjhjtz/picgo@master/6ad0df960fa7f.webp" alt="">
       </div>
       
       <div class="content">
@@ -316,7 +331,7 @@
     <a href="/2026/10/08/twikoo-waline/">
       
       <div class="cover-img">
-        <img src="https://a1.boltp.com/2026/10/08/6ac7a7f0ee64e.png" alt="">
+        <img src="https://cdn.jsdmirror.com/gh/xjhjtz/picgo@master/6ac7a7f0ee64e.webp" alt="">
       </div>
       
       <div class="content">
@@ -667,7 +682,14 @@
     try { sessionStorage.setItem(key, JSON.stringify(v)); } catch (e) {}
   }
   function j(url, hdrs) {
-    return fetch(url, { headers: hdrs || {}, credentials: 'omit' }).then(function (r) {
+    // cloud.umami.is 在国内常连不通（实测 21s 才超时）→ 5s 主动放弃，页脚访客数静默保持隐藏
+    var ctl = (typeof AbortController === 'function') ? new AbortController() : null;
+    var tm = ctl ? setTimeout(function () { ctl.abort(); }, 5000) : null;
+    return fetch(url, {
+      headers: hdrs || {}, credentials: 'omit',
+      signal: ctl ? ctl.signal : undefined
+    }).then(function (r) {
+      if (tm) clearTimeout(tm);
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return r.json();
     });

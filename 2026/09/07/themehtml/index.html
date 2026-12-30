@@ -2,7 +2,7 @@
 <html lang="zh-CN">
   <head prefix="og: https://ogp.me/ns#">
   <meta charset="utf-8">
-  <link rel="preload" href="/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:'InterVariable';font-style:normal;font-weight:100 900;font-display:swap;src:url('/fonts/InterVariable.woff2') format('woff2'),url('https://cdn.jsdmirror.com/gh/xjhjtz/xjhjtzac-photos-bed@main/InterVariable.woff2') format('woff2'),url('https://raw.githubusercontent.com/xjhjtz/xjhjtzac-photos-bed/main/InterVariable.woff2') format('woff2')}@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url('/fonts/InterVariable.woff2') format('woff2'),url('https://cdn.jsdmirror.com/gh/xjhjtz/xjhjtzac-photos-bed@main/InterVariable.woff2') format('woff2'),url('https://raw.githubusercontent.com/xjhjtz/xjhjtzac-photos-bed/main/InterVariable.woff2') format('woff2')}</style>
+  <link rel="preload" href="https://cdn.jsdmirror.com/gh/xjhjtz/xjhjtzac-photos-bed@main/InterVariable.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:'InterVariable';font-style:normal;font-weight:100 900;font-display:swap;src:url('https://cdn.jsdmirror.com/gh/xjhjtz/xjhjtzac-photos-bed@main/InterVariable.woff2') format('woff2'),url('https://raw.githubusercontent.com/xjhjtz/xjhjtzac-photos-bed/main/InterVariable.woff2') format('woff2'),url('/fonts/InterVariable.woff2') format('woff2')}@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url('https://cdn.jsdmirror.com/gh/xjhjtz/xjhjtzac-photos-bed@main/InterVariable.woff2') format('woff2'),url('https://raw.githubusercontent.com/xjhjtz/xjhjtzac-photos-bed/main/InterVariable.woff2') format('woff2'),url('/fonts/InterVariable.woff2') format('woff2')}</style>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   
@@ -21,7 +21,7 @@
 <meta property="og:site_name" content="Xjhjtzac的Blog">
 <meta property="og:description" content="（已过时）Cupertino 主题内置组件的中文速查：剧透文字、Callout、卡片、轮播这些写法，随手翻不用再啃英文文档。">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="https://a1.boltp.com/2026/08/19/6a85821b11a6b.jpg">
+<meta property="og:image" content="https://cdn.jsdmirror.com/gh/xjhjtz/picgo@master/6a85821b11a6b.webp">
 <meta property="article:published_time" content="2026-09-06T16:00:00.000Z">
 <meta property="article:modified_time" content="2026-11-08T16:00:00.000Z">
 <meta property="article:author" content="xjhjtzac">
@@ -30,7 +30,7 @@
 <meta property="article:tag" content="js">
 <meta property="article:tag" content="website">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://a1.boltp.com/2026/08/19/6a85821b11a6b.jpg">
+<meta name="twitter:image" content="https://cdn.jsdmirror.com/gh/xjhjtz/picgo@master/6a85821b11a6b.webp">
 
   <script>window.ThemeCupertino = {}</script>
 
@@ -143,7 +143,22 @@
   
 <script src="/js/head.js"></script>
 
-  <script async src="https://cloud.umami.is/script.js" data-website-id="71fc8321-74fa-474d-beda-1c0be570eec4"></script>
+  <!-- Umami 统计：不直接写 <script src>，改成 load 之后再插。
+     原因：async / defer 脚本都会把 window 的 load 事件往后拖，而 cloud.umami.is 从国内
+     经常连不通（本机实测 21~52s 才失败），页面 load 就一直吊着。延迟注入后统计照收，load 不再等它。 -->
+<script>
+(function () {
+  function umamiLoad() {
+    var s = document.createElement('script');
+    s.src = 'https://cloud.umami.is/script.js';
+    s.async = true;
+    s.setAttribute('data-website-id', '71fc8321-74fa-474d-beda-1c0be570eec4');
+    document.head.appendChild(s);
+  }
+  if (document.readyState === 'complete') umamiLoad();
+  else window.addEventListener('load', function () { setTimeout(umamiLoad, 0); });
+})();
+</script>
 <!-- Fancybox v6.1.15 灯箱（正文图片放大/切换）；锁定版本号，经 JSDMirror 国内加速 -->
 <link rel="stylesheet" href="https://cdn.jsdmirror.com/npm/@fancyapps/ui@6.1.15/dist/fancybox/fancybox.css">
 <script>
@@ -264,7 +279,7 @@
 <article class="post">
   
   <div class="cover">
-    <img src="https://a1.boltp.com/2026/08/19/6a85821b11a6b.jpg" alt="" class="cover-img" data-pagefind-meta="image[src], image_alt[alt]" />
+    <img src="https://cdn.jsdmirror.com/gh/xjhjtz/picgo@master/6a85821b11a6b.webp" alt="" class="cover-img" data-pagefind-meta="image[src], image_alt[alt]" />
   </div>
   
   <div class="meta">
@@ -378,7 +393,7 @@
 <p class="description">A command line tool for RSA encryption and decryption.</p></div>
 <div class="actions"><div class="left"><span class="badge">Stable</span></div>
 <div class="right"><a class="action-button-primary" target="_blank" rel="noopener" href="https://rsa.js.org/">Learn more</a></div></div></div>
-<div class="card"><div class="cover-img"><img src="https://a1.boltp.com/2026/08/19/6a85827a1b759.jpg" alt="封面图演示，换成你自己的图片链接"></div>
+<div class="card"><div class="cover-img"><img src="https://cdn.jsdmirror.com/gh/xjhjtz/picgo@master/6a85827a1b759.webp" alt="封面图演示，换成你自己的图片链接"></div>
 <div class="content"><p class="title">带封面图的卡片</p>
 <p class="description">这张卡演示了封面图（cardCoverImg）的写法。封面图高度固定 266px，宽图会被等比裁剪居中，鼠标悬停时还有轻微放大效果。</p></div>
 <div class="actions"><div class="left"><span class="badge success">Success</span></div>
@@ -399,12 +414,12 @@
 <h3 id="7-轮播"><a href="#7-轮播" class="headerlink" title="7. 轮播"></a>7. 轮播</h3><p>轮播用来横排放一组照片，超出宽度的部分可以横向滚动查看（鼠标按住拖动或触摸滑动，移动端体验更自然）。下面为了演示效果我复用了同一张占位图，实际使用时把每张 <code>src</code> 换成你自己的图片链接即可：</p>
 <div class="container">
 <div class="carousel">
-  <img src="https://a1.boltp.com/2026/08/19/6a85827a1b759.jpg" class="carousel-item" />
+  <img src="https://cdn.jsdmirror.com/gh/xjhjtz/picgo@master/6a85827a1b759.webp" class="carousel-item" />
   <figure>
-    <img src="https://a1.boltp.com/2026/08/19/6a85827a1b759.jpg" alt="图片描述" class="carousel-item" />
+    <img src="https://cdn.jsdmirror.com/gh/xjhjtz/picgo@master/6a85827a1b759.webp" alt="图片描述" class="carousel-item" />
     <figcaption>这是一张带说明文字的图片</figcaption>
   </figure>
-  <img src="https://a1.boltp.com/2026/08/19/6a85827a1b759.jpg" class="carousel-item" />
+  <img src="https://cdn.jsdmirror.com/gh/xjhjtz/picgo@master/6a85827a1b759.webp" class="carousel-item" />
 </div>
 </div>
 
@@ -818,7 +833,14 @@
     try { sessionStorage.setItem(key, JSON.stringify(v)); } catch (e) {}
   }
   function j(url, hdrs) {
-    return fetch(url, { headers: hdrs || {}, credentials: 'omit' }).then(function (r) {
+    // cloud.umami.is 在国内常连不通（实测 21s 才超时）→ 5s 主动放弃，页脚访客数静默保持隐藏
+    var ctl = (typeof AbortController === 'function') ? new AbortController() : null;
+    var tm = ctl ? setTimeout(function () { ctl.abort(); }, 5000) : null;
+    return fetch(url, {
+      headers: hdrs || {}, credentials: 'omit',
+      signal: ctl ? ctl.signal : undefined
+    }).then(function (r) {
+      if (tm) clearTimeout(tm);
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return r.json();
     });
