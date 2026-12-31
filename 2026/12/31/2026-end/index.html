@@ -2,7 +2,7 @@
 <html lang="zh-CN">
   <head prefix="og: https://ogp.me/ns#">
   <meta charset="utf-8">
-  <link rel="preload" href="/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:'InterVariable';font-style:normal;font-weight:100 900;font-display:swap;src:url('/fonts/InterVariable.woff2') format('woff2'),url('https://cdn.jsdmirror.com/gh/xjhjtz/xjhjtzac-photos-bed@main/InterVariable.woff2') format('woff2'),url('https://raw.githubusercontent.com/xjhjtz/xjhjtzac-photos-bed/main/InterVariable.woff2') format('woff2')}@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url('/fonts/InterVariable.woff2') format('woff2'),url('https://cdn.jsdmirror.com/gh/xjhjtz/xjhjtzac-photos-bed@main/InterVariable.woff2') format('woff2'),url('https://raw.githubusercontent.com/xjhjtz/xjhjtzac-photos-bed/main/InterVariable.woff2') format('woff2')}</style>
+  <link rel="preload" href="https://cdn.jsdmirror.com/gh/xjhjtz/xjhjtzac-photos-bed@main/InterVariable.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:'InterVariable';font-style:normal;font-weight:100 900;font-display:swap;src:url('https://cdn.jsdmirror.com/gh/xjhjtz/xjhjtzac-photos-bed@main/InterVariable.woff2') format('woff2'),url('https://raw.githubusercontent.com/xjhjtz/xjhjtzac-photos-bed/main/InterVariable.woff2') format('woff2'),url('/fonts/InterVariable.woff2') format('woff2')}@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url('https://cdn.jsdmirror.com/gh/xjhjtz/xjhjtzac-photos-bed@main/InterVariable.woff2') format('woff2'),url('https://raw.githubusercontent.com/xjhjtz/xjhjtzac-photos-bed/main/InterVariable.woff2') format('woff2'),url('/fonts/InterVariable.woff2') format('woff2')}</style>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   
@@ -23,7 +23,7 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://cdn.jsdmirror.com/gh/xjhjtz/picgo@master/o8B60AeB1E38C8hiiAAWTAEpAEMKfhNwVeISAR~tplv-dy-aweme-images_q75_right.webp">
 <meta property="article:published_time" content="2026-12-30T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-30T11:09:54.731Z">
+<meta property="article:modified_time" content="2026-12-31T12:06:11.998Z">
 <meta property="article:author" content="xjhjtzac">
 <meta property="article:tag" content="2026">
 <meta property="article:tag" content="end">
@@ -142,7 +142,22 @@
   
 <script src="/js/head.js"></script>
 
-  <script async src="https://cloud.umami.is/script.js" data-website-id="71fc8321-74fa-474d-beda-1c0be570eec4"></script>
+  <!-- Umami 统计：不直接写 <script src>，改成 load 之后再插。
+     原因：async / defer 脚本都会把 window 的 load 事件往后拖，而 cloud.umami.is 从国内
+     经常连不通（本机实测 21~52s 才失败），页面 load 就一直吊着。延迟注入后统计照收，load 不再等它。 -->
+<script>
+(function () {
+  function umamiLoad() {
+    var s = document.createElement('script');
+    s.src = 'https://cloud.umami.is/script.js';
+    s.async = true;
+    s.setAttribute('data-website-id', '71fc8321-74fa-474d-beda-1c0be570eec4');
+    document.head.appendChild(s);
+  }
+  if (document.readyState === 'complete') umamiLoad();
+  else window.addEventListener('load', function () { setTimeout(umamiLoad, 0); });
+})();
+</script>
 <!-- Fancybox v6.1.15 灯箱（正文图片放大/切换）；锁定版本号，经 JSDMirror 国内加速 -->
 <link rel="stylesheet" href="https://cdn.jsdmirror.com/npm/@fancyapps/ui@6.1.15/dist/fancybox/fancybox.css">
 <script>
@@ -287,68 +302,125 @@
   </div>
 
   <div class="content">
-    <h2 id="写在前面"><a href="#写在前面" class="headerlink" title="写在前面"></a>写在前面</h2><h2 id="网站搭建"><a href="#网站搭建" class="headerlink" title="网站搭建"></a>网站搭建</h2><p>2月12日，我上线了人生中的第一个网站。一切都源于偶然在B站刷到的<a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1J3rrBHEBG">这条视频</a>。</p>
-<p>我当时一看，wok！这么好看？那我必须要整一个啊，我依稀记得那时我兴冲冲的去问DeepSeek：“没有服务器能做网站吗？” DS给我的回答是：能！<strong>由此，我的前端之路开始了。</strong></p>
-<p>最开始想用的主题是基于 Astro  的 Twilight ，但问题是当时我对开发几乎是一无所知，甚至能问出“你这个 Bash 命令要在哪里执行”这样的“降智问题”，经过一番摸爬滚打，我终于学会了一些基础的开发技能以及 Git 的使用。 <span class="spoiler">是的你没看错，此时的我甚至不会使用 Git ！</span></p>
-<p>不幸的是，由于一些魔法原因，在经历的漫长的调试和配置后，我最终放弃了这个主题。转而选用 Mizuki 。</p>
-<p>于是我就抱着 Mizuki 开始了。那天下午发出<a href="/2026/02/12/my-first-blog/">第一篇文章</a>，标题就叫「我的第一篇文章……」。那几个月我一共提交了 81 次，说明几乎清一色写着「更新博客」，中间夹着七条加友链的。</p>
-<p>七月中旬我下决心换框架。因为我实在是忍受不了这臃肿的结构和乱套的配置了。举个例子：<code>site_config.ts</code>和<code>config.ts</code>两个配置文件，配置项几乎完全一致，你选哪个？正确答案是<code>config.ts</code>。那个<code>site_config.ts</code>竟然是个死文件，最关键的是，这件事情我在 Mizuki 的官方文档里找不到任何说明。再加上难自定义的主题，带bug的无刷切换，以及过重的各种功能，我决定<strong>迁移</strong>。</p>
-<p>然后我重新用 Hexo + Cupertino 搭了一遍，把文章、友链、关于页全搬过去，那天推了 12 次部署，差点累死。之后提交说明就全是脚本打的了。</p>
-<p>换完之后加载速度明显变快了，配合 JSDMirror 首屏速度竟然能到<strong>1s</strong>以内,于是就有了现在的网站。并且非常简洁优雅。</p>
-<p>注意到我在 mizuki 使用过程中提交的Git commit大量重复，这是由于当时我使用命令行提交，但是我有不熟悉Git，所以我把命令直接扔在了浏览器的备忘录，每次都复制一下。</p>
-<h2 id="旅行"><a href="#旅行" class="headerlink" title="旅行"></a>旅行</h2><p>这一年，行迹所至长春、沈阳、宜昌（两次）、武汉、重庆、恩施。</p>
+    <h2 id="写在前面"><a href="#写在前面" class="headerlink" title="写在前面"></a>写在前面</h2><p><span class="spoiler">第一次写年终总结QAQ……要是认为写得不太好，请多多包涵~</span> </p>
+<p>2026 总归还是过去了。这一年，我搭了人生里第一个网站，跑了六个城市，考完了地生，入了团，也有作业写不完、校榜上不去的时候。遂写此文，记录下我在 2026 年干过的事情。</p>
+<h2 id="网站搭建"><a href="#网站搭建" class="headerlink" title="网站搭建"></a>网站搭建</h2><p>2月12日，我上线了人生中的第一个网站。一切都源于偶然在B站刷到的<a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1J3rrBHEBG">这条视频</a>。</p>
+<p>我当时一看，wok！这么好看？那我必须得整一个啊。依稀记得那时我兴冲冲地去问 DeepSeek：“没有服务器能做网站吗？” DS 给我的回答是：能！<strong>由此，我的前端之路开始了。</strong></p>
+<p>最开始想用的主题是基于 Astro 的 Twilight，但当时我对开发几乎一无所知，甚至能问出“你这个 Bash 命令要在哪里执行”这样的“降智问题”。经过一番摸爬滚打，我总算学会了些基础的开发技能，也顺带搞懂了 Git 怎么用。 <span class="spoiler">是的你没看错，此时的我甚至不会使用 Git ！</span></p>
+<p>不幸的是，由于一些魔法原因，在经历了漫长的调试和配置之后，我最终还是放弃了这个主题，转而投向 Mizuki。</p>
+<p>于是我就抱着 Mizuki 开始了。那天下午发出<a href="/2026/02/12/my-first-blog/">第一篇文章</a>，标题就叫「我的第一篇文章……」。那几个月我一共提交了 81 次，提交说明几乎清一色是「更新博客」，中间夹着七条加友链的。</p>
+<p>七月中旬我下决心换框架。实在是受不了那臃肿的结构和乱套的配置了。举个例子：<code>site_config.ts</code> 和 <code>config.ts</code> 两个配置文件，配置项几乎完全一致，你选哪个？正确答案是 <code>config.ts</code>。那个 <code>site_config.ts</code> 竟然是个死文件，最关键的是，这件事我在 Mizuki 的官方文档里找不到任何说明。再加上难自定义的主题、带 bug 的无刷切换，以及过重的各种功能，我决定<strong>迁移</strong>。</p>
+<p>然后我用 Hexo + Cupertino 重新搭了一遍，把文章、友链、关于页全搬过去，那天推了 12 次部署，差点累死。再往后，提交说明就全是脚本打的了。</p>
+<p>换完之后加载速度明显快了，配合 JSDMirror，首屏竟然能压到 <strong>1s</strong> 以内，现在这个站就是这么来的，简洁也还算优雅。</p>
+<p>顺带一提，我在 Mizuki 那阵子提交的 Git commit 大量重复。那时我用命令行提交，又不熟悉 Git，就把命令直接扔在浏览器备忘录里，每次复制一下。</p>
+<h2 id="旅行"><a href="#旅行" class="headerlink" title="旅行"></a>旅行</h2><p>这一年，行迹所至长春、沈阳、宜昌（两次）、武汉、重庆、恩施。挑几个比较有代表性的说一下。</p>
+<h4 id="长春-沈阳"><a href="#长春-沈阳" class="headerlink" title="长春&amp;沈阳"></a>长春&amp;沈阳</h4><p>这俩基本都算中转站，去的原因也就是因为有机场、能坐飞机……</p>
+<p>沈阳只待了半天时间，没啥好说的。</p>
+<p>长春倒是有过一趟真正的旅游，就在今年雪假。<strong>净月潭</strong>无疑是这趟里最让人放松的地方。空气清新，树和森林密得恰到好处，对我这种喜欢自然的人格外受用。潭中之景算得上「自然极简风」的代表作：只一座白亭，二三人点缀其间，看着舒服。</p>
+<h4 id="武汉"><a href="#武汉" class="headerlink" title="武汉"></a>武汉</h4><p>被称为江城的武汉，靠着长江这条天然航道，生出旅游与货运并存的奇观。那么到了这座“首义之城”，必须要去的就是<strong>湖北都督府</strong>（也称武昌起义纪念馆）。红砖白瓦，配上西欧古典议会的建筑风格，让它自带几分历史的厚重。课本上的建筑就立在眼前，感觉很奇妙。</p>
+<p>我们住的酒店在江汉路附近，位置还不错，再走远一点就是“巴公房子”，附近古建筑不少。</p>
+<p>武汉的吃食是最让我惊叹的。热干面这种家喻户晓的早餐当然值得尝一下，但也只是尝一下，吃多了会腻。那还有什么好吃的？武大旁边有家牛肉粿条味道不错，可惜并非本地美食。洪湖的藕汤，我来之前几乎没听说过，汤鲜味美，值得一餐。藕和北方吃到的不一样——北方是脆的，那里的却是粉的（不只颜色，口感也是），神奇。黑鸭煲也不错，注意不是卤货那种黑鸭，端上来一般口味浓烈厚重，辣只是配角。</p>
+<h4 id="宜昌-秭归"><a href="#宜昌-秭归" class="headerlink" title="宜昌&amp;秭归"></a>宜昌&amp;秭归</h4><p>今年两度至宜昌。</p>
+<p>第一次是寒假过年那阵，第二次则是地生考完的那个暑假。</p>
+<p>宜昌，长江上游与中游的分界。地理上极大的落差，让这里素有“水电之城”的名号。</p>
+<p>来宜昌，绝大多数游客都会选择看三峡大坝——毕竟那是大国重器，确实震撼。二月那次 Day1 晚上到，哪里都没去，只是稍作休整；Day2 去清江画廊，坐游船，逛三峡。景色极其优美。什么是青山绿水？这就是。</p>
+<p>八月再来宜昌，是为了坐邮轮。五天四晚，每天不重样，饭很好吃。</p>
+<p>为了看三峡，我们前往了秭归——宜昌下辖的一个小县城。有屈原故里和三峡大坝的加持，游客并不少。屈原故里整个被水墨意境贯穿着，能看到“高峡出平湖”的奇观，很美。哦对了，秭归产脐橙。所以来秭归<strong>一定一定一定</strong>要喝三峡移民博物馆旁边卖的那家橙汁，5 到 7 元一杯，纯鲜榨，特别甜。都是当地果农自己种的，不好喝根本开不下去。</p>
 <div class="container">
 <div class="carousel">
   <figure>
-    <img src="https://cdn.jsdmirror.com/gh/xjhjtz/picgo@master/DJI_20260218172304_0189_D_50.jpg" alt="长春 火车上的晚霞" class="carousel-item" />
+    <img src="https://cdn.jsdmirror.com/gh/xjhjtz/picgo@master/yearend-01.jpg" alt="长春 火车上的晚霞" class="carousel-item" />
     <figcaption>长春 火车上的晚霞</figcaption>
   </figure>
   <figure>
-    <img src="https://cdn.jsdmirror.com/gh/xjhjtz/picgo@master/DJI_20260219093304_0215_D_50.jpg" alt="武汉 八七会议会址" class="carousel-item" />
+    <img src="https://cdn.jsdmirror.com/gh/xjhjtz/picgo@master/yearend-03.jpg" alt="武汉 八七会议会址" class="carousel-item" />
     <figcaption>武汉 八七会议会址</figcaption>
   </figure>
   <figure>
-    <img src="https://cdn.jsdmirror.com/gh/xjhjtz/picgo@master/DJI_20260226153027_0787_D_50.jpg" alt="武汉 湖北省博物馆 曾侯乙编钟" class="carousel-item" />
-    <figcaption>武汉 湖北省博物馆 曾侯乙编钟</figcaption>
+    <img src="https://cdn.jsdmirror.com/gh/xjhjtz/picgo@master/yearend-04.jpg" alt="武汉 长江" class="carousel-item" />
+    <figcaption>武汉 长江</figcaption>
   </figure>
-    <figure>
-    <img src="https://cdn.jsdmirror.com/gh/xjhjtz/picgo@master/DJI_20260220145910_0386_D_50.jpg" alt="武汉 街头" class="carousel-item" />
+  <figure>
+    <img src="https://cdn.jsdmirror.com/gh/xjhjtz/picgo@master/yearend-05.jpg" alt="武汉 解放公园 樱花" class="carousel-item" />
+    <figcaption>武汉 解放公园 樱花</figcaption>
+  </figure>
+  <figure>
+    <img src="https://cdn.jsdmirror.com/gh/xjhjtz/picgo@master/yearend-06.jpg" alt="武汉 街头" class="carousel-item" />
     <figcaption>武汉 街头</figcaption>
   </figure>
-    <figure>
-    <img src="https://cdn.jsdmirror.com/gh/xjhjtz/picgo@master/DJI_20260224190354_0680_D_50.jpg" alt="恩施 烤鱼" class="carousel-item" />
-    <figcaption>恩施 烤鱼</figcaption>
+  <figure>
+    <img src="https://cdn.jsdmirror.com/gh/xjhjtz/picgo@master/yearend-15.jpg" alt="武汉 武汉大学 万林艺术博物馆" class="carousel-item" />
+    <figcaption>武汉 武汉大学 万林艺术博物馆</figcaption>
   </figure>
-    <figure>
-    <img src="https://cdn.jsdmirror.com/gh/xjhjtz/picgo@master/DJI_20260224123836_0661_D_50.jpg" alt="恩施 地心谷" class="carousel-item" />
+  <figure>
+    <img src="https://cdn.jsdmirror.com/gh/xjhjtz/picgo@master/yearend-16.jpg" alt="武汉 武汉大学 牌坊" class="carousel-item" />
+    <figcaption>武汉 武汉大学 牌坊</figcaption>
+  </figure>
+  <figure>
+    <img src="https://cdn.jsdmirror.com/gh/xjhjtz/picgo@master/yearend-17.jpg" alt="武汉 湖北省博物馆 曾侯乙编钟" class="carousel-item" />
+    <figcaption>武汉 湖北省博物馆 曾侯乙编钟</figcaption>
+  </figure>
+  <figure>
+    <img src="https://cdn.jsdmirror.com/gh/xjhjtz/picgo@master/yearend-18.jpg" alt="武汉 夜景" class="carousel-item" />
+    <figcaption>武汉 夜景</figcaption>
+  </figure>
+  <figure>
+    <img src="https://cdn.jsdmirror.com/gh/xjhjtz/picgo@master/yearend-07.jpg" alt="宜昌 清江画廊" class="carousel-item" />
+    <figcaption>宜昌 清江画廊</figcaption>
+  </figure>
+  <figure>
+    <img src="https://cdn.jsdmirror.com/gh/xjhjtz/picgo@master/yearend-08.jpg" alt="宜昌 清江画廊" class="carousel-item" />
+    <figcaption>宜昌 清江画廊</figcaption>
+  </figure>
+  <figure>
+    <img src="https://cdn.jsdmirror.com/gh/xjhjtz/picgo@master/yearend-09.jpg" alt="宜昌 滨江公园" class="carousel-item" />
+    <figcaption>宜昌 滨江公园</figcaption>
+  </figure>
+  <figure>
+    <img src="https://cdn.jsdmirror.com/gh/xjhjtz/picgo@master/yearend-10.jpg" alt="宜昌 滨江公园" class="carousel-item" />
+    <figcaption>宜昌 滨江公园</figcaption>
+  </figure>
+  <figure>
+    <img src="https://cdn.jsdmirror.com/gh/xjhjtz/picgo@master/yearend-11.jpg" alt="秭归 三峡大坝" class="carousel-item" />
+    <figcaption>秭归 三峡大坝</figcaption>
+  </figure>
+  <figure>
+    <img src="https://cdn.jsdmirror.com/gh/xjhjtz/picgo@master/yearend-20.jpg" alt="宜昌 宜昌市博物馆" class="carousel-item" />
+    <figcaption>宜昌 宜昌市博物馆</figcaption>
+  </figure>
+  <figure>
+    <img src="https://cdn.jsdmirror.com/gh/xjhjtz/picgo@master/yearend-21.jpg" alt="宜昌 三峡大坝" class="carousel-item" />
+    <figcaption>宜昌 三峡大坝</figcaption>
+  </figure>
+  <figure>
+    <img src="https://cdn.jsdmirror.com/gh/xjhjtz/picgo@master/yearend-12.jpg" alt="恩施 腾龙洞" class="carousel-item" />
+    <figcaption>恩施 腾龙洞</figcaption>
+  </figure>
+  <figure>
+    <img src="https://cdn.jsdmirror.com/gh/xjhjtz/picgo@master/yearend-13.jpg" alt="恩施 地心谷" class="carousel-item" />
     <figcaption>恩施 地心谷</figcaption>
   </figure>
-    <figure>
-    <img src="https://cdn.jsdmirror.com/gh/xjhjtz/picgo@master/DJI_20260221120119_0420_D_50.jpg" alt="宜昌 清江画廊" class="carousel-item" />
-    <figcaption>宜昌 清江画廊</figcaption>
+  <figure>
+    <img src="https://cdn.jsdmirror.com/gh/xjhjtz/picgo@master/yearend-14.jpg" alt="恩施 烤鱼" class="carousel-item" />
+    <figcaption>恩施 烤鱼</figcaption>
   </figure>
-    <figure>
-    <img src="https://cdn.jsdmirror.com/gh/xjhjtz/picgo@master/DJI_20260226153027_0787_D_50.jpg" alt="宜昌 清江画廊" class="carousel-item" />
-    <figcaption>宜昌 清江画廊</figcaption>
+  <figure>
+    <img src="https://cdn.jsdmirror.com/gh/xjhjtz/picgo@master/yearend-19.jpg" alt="返程 飞机上" class="carousel-item" />
+    <figcaption>返程 飞机上</figcaption>
   </figure>
-    <figure>
-    <img src="https://cdn.jsdmirror.com/gh/xjhjtz/picgo@master/DJI_20260221122605_0448_D_50.jpg" alt="宜昌 清江画廊" class="carousel-item" />
-    <figcaption>宜昌 清江画廊</figcaption>
-  </figure>
-
 </div>
 </div>
 
 
 
 <h2 id="学业与考试"><a href="#学业与考试" class="headerlink" title="学业与考试"></a>学业与考试</h2><h3 id="八年级"><a href="#八年级" class="headerlink" title="八年级"></a>八年级</h3><p>这该死的 sdfz，怎么这么多考试？</p>
-<p>这一年考过的试已经数不清了。八年级面对地生压力，搞得我们早就神经衰弱。到后期两周一考？少了！tmd 最近一次只有一周半。永无止境地做各种试卷：书某方、一举某魁、乐某源、万某、天某三十八套等等等等。到最后说实话已经麻木了……</p>
-<p>就拿生物课来说吧，我依稀记得后期生物老师讲卷子我已经不听了哈哈哈。毕竟你要面对的是阴间的卷面、重复的题头，根本对不上号，到最后直接拼好卷，逮着哪个听哪个了。并且由于一些原因，sw 老师感觉不太愿意给我们讲（小声）。</p>
-<p>熬到 6 月 29 日，终于到了地生考试的日子。上午我还在问地理老师题，拿出我那本考点速记手册看一看。到了考场上我已经释然了，答得还算顺手。回家后我就购买了“小红车”，我宣布这是我花得最值的十一块五。最终成绩 98&#x2F;100，除了地理扣两分有点小缺憾，还算不错。</p>
+<p>这一年考过的试已经数不清了。八年级顶着地生压力，早就被搞得神经衰弱。到后期两周一考？少了！tmd 最近一次只有一周半。各种试卷永无止境地做：书某方、一举某魁、乐某源、万某、天某三十八套等等等等。到最后说实话已经麻木了……</p>
+<p>就拿生物课来说吧，我依稀记得后期生物老师讲卷子，我已经不听了哈哈哈。毕竟要面对的是阴间的卷面、重复的题头，根本对不上号，到最后直接拼好卷，逮着哪个听哪个。再加上一些别的缘故，sw 老师好像也不太愿意给我们讲（小声）。</p>
+<p>熬到 6 月 29 日，地生考试终于来了。上午我还在问地理老师题，把我那本考点速记手册翻来翻去。真进了考场反倒释然了，答得还算顺手。回家后就买了“小红车”，我宣布这是我花得最值的十一块五。最终成绩 98&#x2F;100，除了地理扣两分有点小缺憾，还算不错。</p>
 <h3 id="九年级"><a href="#九年级" class="headerlink" title="九年级"></a>九年级</h3><p>还不如初二呢。</p>
-<p>我的评价是：太他妈累了。具体怎么累请移步<a href="/2026/09/05/chusanshengfadian/">这篇文章</a>。快中考了，“托管验收”也终于重出江湖。三周一考的节奏让人感到极其窒息。每天作业留得极多，至少要有 6 张大试卷（纯作业），再加上那该死的背诵。我已经不想再写什么了。为什么？因为现在是 12 月 24 日晚上 22 点，我没别的精力再写了……明天见。</p>
-<p>校榜，校榜。这东西说是能找清自己的定位。说不准真的有用。但我看不如叫焦虑制造机。那么现在距离中考还有 180 多天，我的校榜却始终在 200 前后徘徊，这无疑是焦虑的，毕竟我想考到 100 以里啊。阴间的数学让我头脑发胀…</p>
-<p>说真的，我数学简直差到过于离谱。这个学期数学一直80多分，反倒是语文比数学高20分…差距最大的一次：语文 103&#x2F;校榜76 数学76&#x2F;校榜354… 话说回来这学期当了历史课代表历史竟然考了57&#x2F;60！对了，还有那跌宕起伏的化学——最猛一次 49&#x2F;50 校榜3 最拉一次 43&#x2F;50 校榜 172。总而言之还算挺好的。</p>
+<p>我的评价是：太他妈累了。具体怎么累，请移步<a href="/2026/09/05/chusanshengfadian/">这篇文章</a>。快中考了，“托管验收”也终于重出江湖。三周一考的节奏让人窒息。每天作业留得极多，至少要有 6 张大试卷（纯作业），再加上那该死的背诵。我已经不想再写什么了。为什么？因为现在是 12 月 24 日晚上 22 点，我没别的精力再写了……明天见。</p>
+<p>校榜，校榜。这东西说是能找清自己的定位，说不准真有用，但我看不如叫焦虑制造机。距离中考还有 180 多天，我的校榜却始终在 200 前后徘徊，这无疑是焦虑的——毕竟我想考到 100 以里啊。阴间的数学让我头脑发胀……</p>
+<p>说真的，我数学简直差到过于离谱。这个学期数学一直 80 多分，反倒是语文比数学高出 20 分……差距最大的一次：语文 103 &#x2F; 校榜 76，数学 76 &#x2F; 校榜 354……话说回来，这学期当了历史课代表，历史竟然考了 57&#x2F;60！对了，还有那跌宕起伏的化学——最猛一次 49&#x2F;50、校榜 3，最拉一次 43&#x2F;50、校榜 172。总而言之还算挺好的。</p>
 <h2 id="入团"><a href="#入团" class="headerlink" title="入团"></a>入团</h2><blockquote>
 <p><em>我志愿加入中国共产主义青年团，坚决拥护中国共产党的领导，遵守团的章程，执行团的决议，履行团员义务，严守团的纪律，勤奋学习，积极工作，吃苦在前，享受在后，为共产主义事业而奋斗。</em></p>
 <div class="container"><div class="text-right">——入团誓词</div></div></blockquote>
@@ -358,9 +430,9 @@
 <p>至于数学、语文课前白板忘打开、放学忘关机这些事，ClassIsland 的自动化正好帮我解决了。现在班级电脑维护基本算半自动了。</p>
 <p><img src="https://cdn.jsdmirror.com/gh/xjhjtz/picgo@master/%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20261225221617_76_2_%E4%BA%BA%E5%90%8D%E6%A8%A1%E7%B3%8A.jpg" alt="效果图"></p>
 <h3 id="使用-Hermes-Agent"><a href="#使用-Hermes-Agent" class="headerlink" title="使用 Hermes Agent"></a>使用 Hermes Agent</h3><p>6月18日，我在电脑上装了 Hermes Agent。这可以说是我电脑上第二实用的软件。</p>
-<p>半年多，它陪我开了 324 个会话、发了两万多条消息。博客那堆活基本是它搭手的——评论、友链、代码块、开屏动画；deepseek-harness 崩过几次，也是它修好的。后来还带我在 WSL 里装了一堆东西，把语音、邮件都接上了。</p>
-<p>最省心的是每天晚上九点，从 11 月 2 号起它准时把明天的课表和天气推过来，57 次里只失手过 1 回。至于查资料、改错别字、半夜睡不着找人说话，也算它的活。你别说，还真挺有用。</p>
-<p>唯一不好的是它的更新过程。早期还没有内置更新器时，我不得不使用 <code>hermes update</code> 命令更新它，但是pip依赖地狱、环境变量混乱、网络卡顿等大量问题缠绕着我。有了更新器好很多，只需要偶尔排一下障就好了。</p>
+<p>半年多，它陪我开了 324 个会话、发了两万多条消息。博客那堆活基本是它搭手的——评论、友链、代码块、开屏动画；deepseek-harness 崩过几次，也是它修好的。后来还带我在 WSL 里装了一堆东西，把语音、邮件也接上了。</p>
+<p>最省心的是每天晚上九点：从 11 月 2 号起，它准时把明天的课表和天气推过来，57 次里只失手过 1 回。至于查资料、改错别字、半夜睡不着找人说话，也算它的活。你别说，还真挺有用。</p>
+<p>唯一不好的是它的更新。早期还没有内置更新器，我只能用 <code>hermes update</code> 更新它，pip 依赖地狱、环境变量混乱、网络卡顿，一堆问题缠着我。有了更新器之后好很多，偶尔排个障就行。</p>
 <p><img src="https://cdn.jsdmirror.com/gh/xjhjtz/picgo@master/HERMES.png" alt="hermes agent"></p>
 <h3 id="Github贡献墙"><a href="#Github贡献墙" class="headerlink" title="Github贡献墙"></a>Github贡献墙</h3><div class="container">
 <section class="github-activity" data-gha
@@ -407,9 +479,13 @@
 </div>
 
 <h2 id="阅读"><a href="#阅读" class="headerlink" title="阅读"></a>阅读</h2><p>这一年读的书不能说多，也不能说少吧。</p>
-<p>粗略扫了一眼书单，内容还挺…多样？ 汪曾祺《吃食与文学》、余华《活着》《我与地坛》、刘慈欣《带上她的眼睛》《乡村教师》、张嘉佳《天堂旅行团》、木苏里《全球高考》（<strong>当然，是实体书。</strong>）</p>
+<p>粗略扫了一眼书单，内容还挺……多样？汪曾祺《吃食与文学》、余华《活着》《我与地坛》、刘慈欣《带上她的眼睛》《乡村教师》、张嘉佳《天堂旅行团》、木苏里《全球高考》（<strong>当然，是实体书。</strong>）</p>
 <p>以及课内必读书目：《经典常谈》《昆虫记》《简·爱》《水浒传》。至于唐诗三百首，真的会有人读完吗？</p>
-<h2 id="结尾语"><a href="#结尾语" class="headerlink" title="结尾语"></a>结尾语</h2>
+<h2 id="结尾语"><a href="#结尾语" class="headerlink" title="结尾语"></a>结尾语</h2><p>年年岁岁，岁岁年年。2026 一晃就过去了。转眼间，我也即将面对中考，思绪却仿佛还停在 2024 的那个夏天。</p>
+<p>总之，2027，你好。</p>
+
+<p class="post-updated" data-pagefind-ignore>本文最后更新于 2026-12-31</p>
+
   </div>
 
   
@@ -420,9 +496,9 @@
     <p class="tags">
       <i class="bi bi-tags icon"></i>
       
-      <a href="/tags/2026/" class="tag">#2026</a>
-      
       <a href="/tags/life/" class="tag">#life</a>
+      
+      <a href="/tags/2026/" class="tag">#2026</a>
       
       <a href="/tags/end/" class="tag">#end</a>
       
@@ -780,7 +856,14 @@
     try { sessionStorage.setItem(key, JSON.stringify(v)); } catch (e) {}
   }
   function j(url, hdrs) {
-    return fetch(url, { headers: hdrs || {}, credentials: 'omit' }).then(function (r) {
+    // cloud.umami.is 在国内常连不通（实测 21s 才超时）→ 5s 主动放弃，页脚访客数静默保持隐藏
+    var ctl = (typeof AbortController === 'function') ? new AbortController() : null;
+    var tm = ctl ? setTimeout(function () { ctl.abort(); }, 5000) : null;
+    return fetch(url, {
+      headers: hdrs || {}, credentials: 'omit',
+      signal: ctl ? ctl.signal : undefined
+    }).then(function (r) {
+      if (tm) clearTimeout(tm);
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return r.json();
     });
